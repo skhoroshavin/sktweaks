@@ -1,0 +1,12 @@
+COPY_EXISTING ~BD6100.BCS~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    SPRINT finale_pattern ~IncrementGlobal("bd_finale","bd6100",1)\(%LNL%\|%WNL%\)[ ]*StartCutSceneMode~
+    COUNT_REGEXP_INSTANCES ~%finale_pattern%~ num_matches
+    PATCH_IF (num_matches = 1) BEGIN
+      REPLACE_TEXTUALLY ~%finale_pattern%~ ~IncrementGlobal("bd_finale","bd6100",2)%LNL%    StartCutSceneMode~
+      PATCH_PRINT ~sktweaks: BD6100.BCS bd_finale increment 1 -> 2 (SoD abduction fight skipped)~
+    END ELSE BEGIN
+      PATCH_WARN ~sktweaks: expected 1 match of the EET finale increment in BD6100.BCS, found %num_matches% - file left unchanged (is EET core installed?)~
+    END
+  END
+BUT_ONLY

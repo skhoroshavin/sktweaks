@@ -1,0 +1,17 @@
+// Silke at level 10 with Tactics Remix is too much for beginner party
+
+COPY_EXISTING ~silke.cre~ ~override~
+  WRITE_BYTE  0x234 6   // Level
+  WRITE_BYTE  0x52  18  // THAC0
+  WRITE_BYTE  0x54  12  // Save vs death
+  WRITE_BYTE  0x55  12  // Save vs wands
+  WRITE_BYTE  0x56  11  // Save vs polymorph
+  WRITE_BYTE  0x57  15  // Save vs breath
+  WRITE_BYTE  0x58  13  // Save vs spells
+  WRITE_SHORT 0x24  36  // Current HP
+  WRITE_SHORT 0x26  36  // Maximum HP
+  REMOVE_MEMORIZED_SPELL ~spwi405~ // Improved Invisibility - prebuff still fires via ReallyForceSpell
+  // Realistic pips - 1 in staffs, 1 in two-handed weapon style
+  SET_BG2_PROFICIENCY ~PROFICIENCYQUARTERSTAFF~ 1
+  SET_BG2_PROFICIENCY ~PROFICIENCY2HANDED~ 1
+BUT_ONLY

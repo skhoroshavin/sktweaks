@@ -1,0 +1,9 @@
+IF
+  Global("SKGHO_ANIMATE","LOCALS",0)
+  See(NearestEnemyOf(Myself))
+  Allegiance(Myself,ENEMY)
+THEN
+  RESPONSE #100
+    SetGlobal("SKGHO_ANIMATE","LOCALS",1)
+    ReallyForceSpell(Myself,WIZARD_ANIMATE_DEAD) // SPWI501.SPL (Animate Dead)
+END

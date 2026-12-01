@@ -1,0 +1,53 @@
+// Deterministic reputation slow-down, 4:1, in the spirit of SCS's
+// "reduce the rate at which reputation improves" but without randomness
+
+ACTION_FOR_EACH res IN baldur baldur25 bdbaldur sola dornp dornp_ BEGIN
+  OUTER_SPRINT $sk_rep_skip("%res%") ~~
+END
+
+// DLG files store dialog actions as verbatim text; EE BCS store them as
+// opcode text ("163OB" = action ReputationInc). The gate avoids
+// decompiling files without rep changes.
+DEFINE_PATCH_FUNCTION sk_rep_rewrite STR_VAR ext = "" gate = "" BEGIN
+  PATCH_IF FILE_CONTAINS_EVALUATED (~%SOURCE_RES%.%ext%~ ~%gate%~) BEGIN
+    SPRINT sk_res ~%SOURCE_RES%~
+    TO_LOWER sk_res
+    PATCH_IF !VARIABLE_IS_SET $sk_rep_skip("%sk_res%") BEGIN
+      PATCH_TRY
+        PATCH_SILENT
+        DECOMPILE_AND_PATCH BEGIN
+          REPLACE_TEXTUALLY ~ReputationInc(1)~ ~IncrementGlobal("SK#INTREP","GLOBAL",1)~
+          REPLACE_TEXTUALLY ~ReputationInc(2)~ ~IncrementGlobal("SK#INTREP","GLOBAL",2)~
+        END
+        PATCH_VERBOSE
+      WITH DEFAULT
+        PATCH_PRINT ~sktweaks: could not recompile %SOURCE_RES%.%ext%, rep changes left unchanged (probably harmless)~
+      END
+    END
+  END
+END
+
+COPY_EXISTING_REGEXP GLOB ~.*\.dlg$~ ~override~
+  LPF sk_rep_rewrite STR_VAR ext = dlg gate = ~ReputationInc(~ END
+BUT_ONLY
+
+COPY_EXISTING_REGEXP GLOB ~.*\.bcs$~ ~override~
+  LPF sk_rep_rewrite STR_VAR ext = bcs gate = ~163OB~ END
+BUT_ONLY
+
+// Master scripts: drain 4 counter points into 1 reputation point
+// (counter > 3, so exactly 4 points convert and none are carried).
+<<<<<<<< sktweaks/inlined/repconv.baf
+IF
+  GlobalGT("SK#INTREP","GLOBAL",3)
+THEN
+  RESPONSE #100
+    IncrementGlobal("SK#INTREP","GLOBAL",-4)
+    ReputationInc(1)
+    Continue()
+END
+>>>>>>>>
+
+EXTEND_TOP ~baldur.bcs~ ~sktweaks/inlined/repconv.baf~
+EXTEND_TOP ~baldur25.bcs~ ~sktweaks/inlined/repconv.baf~
+EXTEND_TOP ~bdbaldur.bcs~ ~sktweaks/inlined/repconv.baf~

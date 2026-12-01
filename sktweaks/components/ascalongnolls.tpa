@@ -1,0 +1,35 @@
+// Ascalon's "A Feast for the Gnolls" quest: remove the custom boss camp
+// and put Aaron's ring on TR's fortress chieftain instead.
+
+///////////////////////////////////////////////////////////////////////////
+// Quest spawn block (BG5100.BCS)                                      //
+///////////////////////////////////////////////////////////////////////////
+
+// Drop the boss and guard spawns; Aaron's own spawn and the ACQ12 area
+// global stay, the block remains valid.
+COPY_EXISTING ~BG5100.BCS~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    SPRINT boss_pattern ~CreateCreature("ACGNOLL1",\[1272\.594\],S)~
+    SPRINT guard_pattern ~CreateCreature("ACGNOLL2",\(\[1383\.570\]\|\[1256\.522\]\|\[1272\.498\]\|\[1383\.534\]\),S)~
+    COUNT_REGEXP_INSTANCES ~%boss_pattern%~ num_boss
+    COUNT_REGEXP_INSTANCES ~%guard_pattern%~ num_guards
+    PATCH_IF (num_boss = 1) AND (num_guards = 4) BEGIN
+      REPLACE_TEXTUALLY ~%boss_pattern%~ ~~
+      REPLACE_TEXTUALLY ~%guard_pattern%~ ~~
+      PATCH_PRINT ~sktweaks: BG5100.BCS Ascalon boss camp removed (1 boss, 4 guards)~
+    END ELSE BEGIN
+      PATCH_WARN ~sktweaks: expected 1 ACGNOLL1 and 4 ACGNOLL2 spawns in BG5100.BCS, found %num_boss% and %num_guards% - spawns left unchanged (has Ascalon's Questpack changed?)~
+    END
+  END
+BUT_ONLY
+
+///////////////////////////////////////////////////////////////////////////
+// Aaron's ring                                                         //
+///////////////////////////////////////////////////////////////////////////
+
+// The ring moves to TR's chieftain, the only creature MOGNLC exists for.
+// It drops normally, like it did on the boss.
+COPY_EXISTING ~MOGNLC.CRE~ ~override~
+  ADD_CRE_ITEM ~ACQ12000~ #0 #0 #0 ~NONE~ ~LRING~
+  PATCH_PRINT ~sktweaks: ACQ12000 ring moved to the fortress chieftain~
+BUT_ONLY

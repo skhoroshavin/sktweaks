@@ -1,0 +1,23 @@
+// Shaman Sirkhr: dialogue trigger plus witherling waves (mognls.baf
+// pattern, one wave per 18 s after mocleric prebuffs); casting is left
+// to mocleric in the default slot.
+
+IF
+  See([PC])
+  NumTimesTalkedTo(0)
+THEN
+  RESPONSE #100
+    StartDialogueNoSet([PC])
+END
+
+IF
+  !GlobalTimerNotExpired("MO_SpawnTimer","LOCALS")
+  Global("PrepComplete","LOCALS",1)
+  See(NearestEnemyOf(Myself))
+  !StateCheck(Myself,STATE_HARMLESS)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("MO_SpawnTimer","LOCALS",18)
+    CreateCreatureObject("cd51gz",Myself,10,0,0)
+    CreateCreatureObject("cd51gz",Myself,10,0,0)
+END

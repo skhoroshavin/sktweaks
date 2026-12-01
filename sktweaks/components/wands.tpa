@@ -1,0 +1,11 @@
+COPY ~sktweaks/lua/wands.lua~ ~override/M_SKWAND.lua~
+APPEND ~includes.lua~ ~Infinity_DoFile("M_SKWAND")~ UNLESS ~Infinity_DoFile("M_SKWAND")~
+
+COPY_EXISTING ~UI.MENU~ ~override~
+  PATCH_IF (INDEX_BUFFER (~pulse lua "worldMessageBoxClickedOnce == 0"~) < 0) BEGIN
+    PATCH_FAIL @19
+  END
+
+  REPLACE_TEXTUALLY ~pulse lua "worldMessageBoxClickedOnce == 0"~
+    ~pulse lua "sktweaksWandPulse()"~
+BUT_ONLY

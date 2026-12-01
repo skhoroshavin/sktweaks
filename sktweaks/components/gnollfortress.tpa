@@ -1,0 +1,245 @@
+// Bring The Calling's gnoll fortress up to Tactics Remix difficulty.
+// Requires The Calling 10, TR's gnoll fortress (MOGNLS.CRE) and smarter
+// divine AI (mocleric.bcs).
+
+///////////////////////////////////////////////////////////////////////////
+// Shaman Sirkhr (cd51gs)                                                //
+///////////////////////////////////////////////////////////////////////////
+
+// cd51gs.bcs replaced wholesale; everything else falls through to shout
+// and mocleric.
+COMPILE ~sktweaks/baf/cd51gs.baf~
+
+COPY_EXISTING ~cd51gs.cre~ ~override~
+  WRITE_BYTE  0x234  6   // Level
+  WRITE_BYTE  0x273  3   // Class (Cleric)
+  WRITE_SHORT 0x24   48  // HP
+  WRITE_SHORT 0x26   48
+  WRITE_BYTE  0x52   18  // THAC0
+  WRITE_LONG  0x14   900 // XP
+  SET_BG2_PROFICIENCY ~PROFICIENCYQUARTERSTAFF~ 1
+  SET_BG2_PROFICIENCY ~PROFICIENCY2HANDED~ 1
+  WRITE_ASCII 0x250 ~shout~ #8    // Class script
+  WRITE_ASCII 0x268 ~mocleric~ #8  // Default script
+BUT_ONLY
+
+///////////////////////////////////////////////////////////////////////////
+// Witherlings (cd51gz)                                                  //
+///////////////////////////////////////////////////////////////////////////
+
+COPY_EXISTING ~cd51gz.cre~ ~override~
+  WRITE_BYTE  0x234  4  // Level
+  WRITE_BYTE  0x52   13 // THAC0
+  WRITE_BYTE  0x54  9  // Saves (ghast)
+  WRITE_BYTE  0x55  11
+  WRITE_BYTE  0x56  10
+  WRITE_BYTE  0x57  12
+  WRITE_BYTE  0x58  12
+  WRITE_LONG  0x14  0  // XP (summon)
+  WRITE_BYTE  0x18  0  // Power level
+  WRITE_ASCII 0x248 ~sk51gz~ #8 // Override script (8h despawn)
+BUT_ONLY
+
+COMPILE ~sktweaks/baf/sk51gz.baf~
+
+///////////////////////////////////////////////////////////////////////////
+// Watchdog Purkht (cd51go)                                              //
+///////////////////////////////////////////////////////////////////////////
+
+COPY_EXISTING ~cd51go.cre~ ~override~
+  WRITE_BYTE  0x234  6   // Level
+  WRITE_SHORT 0x24   60  // HP
+  WRITE_SHORT 0x26   60
+  WRITE_BYTE  0x52   15  // THAC0
+  WRITE_BYTE  0x54  10  // Saves
+  WRITE_BYTE  0x55  12
+  WRITE_BYTE  0x56  11
+  WRITE_BYTE  0x57  13
+  WRITE_BYTE  0x58  12
+  WRITE_BYTE  0x238 18  // STR 18/60
+  WRITE_BYTE  0x239 60
+  WRITE_BYTE  0x23c 16  // DEX, CON
+  WRITE_BYTE  0x23d 18
+  WRITE_BYTE  0x273 2      // Class (Fighter)
+  WRITE_SHORT 0x246 0x4001 // Kit (Berserker)
+  SET_BG2_PROFICIENCY ~PROFICIENCYLONGSWORD~ 4
+  SET_BG2_PROFICIENCY ~PROFICIENCYSINGLEWEAPON~ 2
+  WRITE_ASCII 0x250 ~shout~ #8 // Class script
+BUT_ONLY
+
+///////////////////////////////////////////////////////////////////////////
+// Chieftain Hvalanya (cd51ch)                                          //
+///////////////////////////////////////////////////////////////////////////
+
+COPY_EXISTING ~cd51ch.cre~ ~override~
+  WRITE_BYTE  0x234  8   // Level
+  WRITE_SHORT 0x24   80  // HP
+  WRITE_SHORT 0x26   80
+  WRITE_BYTE  0x52   13  // THAC0
+  WRITE_BYTE  0x54  9   // Saves
+  WRITE_BYTE  0x55  11
+  WRITE_BYTE  0x56  10
+  WRITE_BYTE  0x57  12
+  WRITE_BYTE  0x58  11
+  WRITE_BYTE  0x238 18  // STR 18/91
+  WRITE_BYTE  0x239 91
+  WRITE_BYTE  0x23c 16  // DEX, CON
+  WRITE_BYTE  0x23d 18
+  WRITE_BYTE  0x273 2      // Class (Fighter)
+  WRITE_SHORT 0x246 0x4001 // Kit (Berserker)
+  SET_BG2_PROFICIENCY ~PROFICIENCYHALBERD~ 5
+  SET_BG2_PROFICIENCY ~PROFICIENCY2HANDED~ 2
+  WRITE_LONG  0x14   1400 // XP
+  WRITE_ASCII 0x250 ~shout~ #8 // Class script
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 73 target = 1 parameter1 = 5 parameter2 = 0 timing = 9 resist_dispel = 0 probability1 = 100 END // 2.5 APR
+BUT_ONLY
+
+///////////////////////////////////////////////////////////////////////////
+// Kalvranalan (cd51gho) - proper undead                                 //
+///////////////////////////////////////////////////////////////////////////
+
+COMPILE ~sktweaks/baf/cd51gho.baf~
+COPY ~sktweaks/itm/SKGHATK.ITM~ ~override~
+
+COPY_EXISTING ~cd51gho.cre~ ~override~
+  WRITE_BYTE  0x234 10  // Level
+  WRITE_BYTE  0x235 0   // Secondary levels cleared
+  WRITE_BYTE  0x236 0
+  WRITE_BYTE  0x271 4    // General: UNDEAD
+  WRITE_BYTE  0x272 108  // Race: GHOUL
+  WRITE_BYTE  0x273 117  // Class: GHOUL_REVENANT
+  WRITE_SHORT 0x24  100  // HP
+  WRITE_SHORT 0x26  100
+  WRITE_BYTE  0x52  11   // THAC0
+  WRITE_BYTE  0x53  1    // Base APR
+  WRITE_BYTE  0x54  8    // Saves
+  WRITE_BYTE  0x55  10
+  WRITE_BYTE  0x56  9
+  WRITE_BYTE  0x57  11
+  WRITE_BYTE  0x58  10
+  WRITE_BYTE  0x62  50   // Piercing resistance
+  REPLACE_CRE_ITEM ~SKGHATK~ #0 #0 #0 ~UNDROPPABLE~ ~WEAPON1~ EQUIP
+  ADD_CRE_ITEM ~IMMUNE1~ #0 #0 #0 ~UNDROPPABLE~ ~RRING~ EQUIP
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 31  target = 1 parameter1 = 50 parameter2 = 1 timing = 9 resist_dispel = 0 probability1 = 100 END // Magic damage resistance
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 101 target = 0 parameter2 = 25  timing = 9 resist_dispel = 0 probability1 = 100 END // Poison immunity
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 173 target = 0 parameter1 = 100 timing = 9 resist_dispel = 0 probability1 = 100 END // Prevent poison
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 169 target = 0 parameter2 = 6   timing = 9 resist_dispel = 0 probability1 = 100 END // Icons
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 169 target = 0 parameter2 = 137 timing = 9 resist_dispel = 0 probability1 = 100 END
+BUT_ONLY
+
+///////////////////////////////////////////////////////////////////////////
+// Shaman cleanup after the quest                                       //
+///////////////////////////////////////////////////////////////////////////
+
+EXTEND_BOTTOM ~mognls.bcs~ ~sktweaks/baf/sk51mogn.baf~
+
+///////////////////////////////////////////////////////////////////////////
+// Chieftain room ambush (cd5106)                                      //
+///////////////////////////////////////////////////////////////////////////
+
+// The [586.370] elite spawn becomes a shaman, on every difficulty
+// that spawns one in the original.
+COPY_EXISTING ~cd5106.bcs~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    SPRINT spawn_pattern ~CreateCreature("gnoll_a",\[586\.370\],S)~
+    COUNT_REGEXP_INSTANCES ~%spawn_pattern%~ num_matches
+    PATCH_IF (num_matches = 4) BEGIN
+      REPLACE_TEXTUALLY ~%spawn_pattern%~ ~CreateCreature("mognls",[586.370],S)~
+      PATCH_PRINT ~sktweaks: cd5106.BCS [586.370] elite spawns swapped to shamans (4)~
+    END ELSE BEGIN
+      PATCH_WARN ~sktweaks: expected 4 elite spawns at [586.370] in cd5106, found %num_matches% - spawns left unchanged (has The Calling changed?)~
+    END
+  END
+BUT_ONLY
+
+///////////////////////////////////////////////////////////////////////////
+// Actor swap macro                                                     //
+///////////////////////////////////////////////////////////////////////////
+
+// Swap actors with CRE resref sk_match for sk_replace; swap count is
+// left in sk_swaps. If $sk_swap_pos("x_y") is non-empty, only those
+// coordinates count. Warns when sk_swap_expected >= 0 differs from
+// sk_swaps. sk_swap_pos and sk_swap_expected are reset afterwards.
+DEFINE_PATCH_MACRO sk_swap_actors BEGIN
+  SET sk_pos_count = 0
+  PHP_EACH sk_swap_pos AS sk_index => sk_off BEGIN
+    SET sk_pos_count = sk_pos_count + 1
+  END
+  SET sk_swaps = 0
+  GET_OFFSET_ARRAY sk_actors 0x54 4 0x58 2 0 0 0x110
+  PHP_EACH sk_actors AS sk_index => sk_off BEGIN
+    READ_ASCII (sk_off + 0x80) sk_cre
+    TO_UPPER sk_cre
+    PATCH_IF ("%sk_cre%" STRING_COMPARE_CASE "%sk_match%") = 0 BEGIN
+      SET sk_here = 1
+      PATCH_IF sk_pos_count > 0 BEGIN
+        SET sk_here = 0
+        READ_SHORT (sk_off + 0x20) sk_x
+        READ_SHORT (sk_off + 0x22) sk_y
+        PATCH_IF VARIABLE_IS_SET $sk_swap_pos("%sk_x%_%sk_y%") BEGIN
+          SET sk_here = 1
+        END
+      END
+      PATCH_IF sk_here BEGIN
+        WRITE_ASCIIE (sk_off + 0x80) ~%sk_replace%~ #8
+        SET sk_swaps = sk_swaps + 1
+      END
+    END
+  END
+  PATCH_IF (sk_swap_expected >= 0) AND (sk_swaps != sk_swap_expected) BEGIN
+    PATCH_WARN ~sktweaks: expected %sk_swap_expected% %sk_match% -> %sk_replace% swaps in %SOURCE_RES%, got %sk_swaps% - has the source mod changed?~
+  END
+  SET sk_swap_expected = 0 - 1
+  CLEAR_ARRAY sk_swap_pos
+END
+
+///////////////////////////////////////////////////////////////////////////
+// Area groups                                                           //
+///////////////////////////////////////////////////////////////////////////
+
+// cd5104 (crawler cave): giant spiders become phase spiders.
+COPY_EXISTING ~cd5104.are~ ~override~
+  SPRINT sk_match ~SPIDGI~
+  SPRINT sk_replace ~SPIDPH01~
+  SET sk_swap_expected = 2
+  LAUNCH_PATCH_MACRO ~sk_swap_actors~
+BUT_ONLY
+
+// cd5105 (main interior): 25 gnolls become veterans, 4 positions
+// become elites, 4 become shamans.
+COPY_EXISTING ~cd5105.are~ ~override~
+  SPRINT sk_match ~GNOLL~
+  SPRINT sk_replace ~GNOLL_E~
+  SET sk_swap_expected = 25
+  LAUNCH_PATCH_MACRO ~sk_swap_actors~
+
+  PATCH_DEFINE_ASSOCIATIVE_ARRAY sk_swap_pos BEGIN
+    ~2198_1641~ => 1
+    ~2258_1614~ => 1
+    ~2722_1940~ => 1
+    ~1283_544~  => 1
+  END
+  SPRINT sk_match ~GNOLL_E~
+  SPRINT sk_replace ~GNOLL_A~
+  SET sk_swap_expected = 4
+  LAUNCH_PATCH_MACRO ~sk_swap_actors~
+
+  PATCH_DEFINE_ASSOCIATIVE_ARRAY sk_swap_pos BEGIN
+    ~2238_1633~ => 1
+    ~2597_1979~ => 1
+    ~974_1397~  => 1
+    ~1521_917~  => 1
+  END
+  SPRINT sk_match ~GNOLL_E~
+  SPRINT sk_replace ~MOGNLS~
+  SET sk_swap_expected = 4
+  LAUNCH_PATCH_MACRO ~sk_swap_actors~
+BUT_ONLY
+
+// cd5108 (upper cave): slashers become veterans.
+COPY_EXISTING ~cd5108.are~ ~override~
+  SPRINT sk_match ~GNOLL_D~
+  SPRINT sk_replace ~GNOLL_E~
+  SET sk_swap_expected = 2
+  LAUNCH_PATCH_MACRO ~sk_swap_actors~
+BUT_ONLY

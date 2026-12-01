@@ -1,0 +1,18 @@
+// Shaman quest cleanup: once the fighter quest is past its first stage,
+// shamans in the fortress areas despawn (TR's own shamans included).
+
+IF
+  OR(8)
+    AreaCheck("BG5100")
+    AreaCheck("AR5100")
+    AreaCheck("CD5104")
+    AreaCheck("CD5105")
+    AreaCheck("CD5106")
+    AreaCheck("CD5107")
+    AreaCheck("CD5108")
+    AreaCheck("CD5109")
+  GlobalGT("CDGnollQuest","GLOBAL",2)
+THEN
+  RESPONSE #100
+    DestroySelf()
+END

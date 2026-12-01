@@ -1,0 +1,52 @@
+// sktweaks - personal tweaks for the EET install (skhoroshavin).
+// Install after EET core.
+
+BACKUP ~sktweaks/backup~
+AUTHOR ~Sergei Khoroshavin~
+VERSION ~1.0~
+
+LANGUAGE
+  ~English~ ~english~
+    ~sktweaks/tra/english/sktweaks.tra~
+  ~Deutsch (German)~ ~german~
+    ~sktweaks/tra/german/sktweaks.tra~
+
+BEGIN @0 DESIGNATED 500 GROUP @15
+REQUIRE_PREDICATE MOD_IS_INSTALLED ~EET/EET.TP2~ "0" @2
+
+INCLUDE ~sktweaks/components/skip_unwinnable.tpa~
+
+BEGIN @1 DESIGNATED 510 GROUP @15
+REQUIRE_PREDICATE MOD_IS_INSTALLED ~EET/EET.TP2~ "0" @2
+REQUIRE_PREDICATE MOD_IS_INSTALLED ~IMOEN_FOREVER/IMOEN_FOREVER.TP2~ "16" @3
+
+INCLUDE ~sktweaks/components/imoen_portrait.tpa~
+
+BEGIN @4 DESIGNATED 520 GROUP @15
+REQUIRE_PREDICATE MOD_IS_INSTALLED ~EET/EET.TP2~ "0" @2
+
+INCLUDE ~sktweaks/components/reputation.tpa~
+
+BEGIN @5 DESIGNATED 530 GROUP @15
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~momage.bcs~ @17
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~silke.cre~ @6
+
+INCLUDE ~sktweaks/components/silke.tpa~
+
+BEGIN @18 DESIGNATED 540 GROUP @15
+
+INCLUDE ~sktweaks/components/wands.tpa~
+
+BEGIN @7 DESIGNATED 1010 GROUP @16
+REQUIRE_PREDICATE MOD_IS_INSTALLED ~THECALLING/THECALLING.TP2~ "10" @8
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~MOGNLS.CRE~ @9
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~mocleric.bcs~ @10
+
+INCLUDE ~sktweaks/components/gnollfortress.tpa~
+
+BEGIN @11 DESIGNATED 1020 GROUP @16
+REQUIRE_PREDICATE MOD_IS_INSTALLED ~AC_QUEST/AC_QUEST.TP2~ "1" @12
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~MOGNLC.CRE~ @13
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~BG5100.BCS~ @14
+
+INCLUDE ~sktweaks/components/ascalongnolls.tpa~
