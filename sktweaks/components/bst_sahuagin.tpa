@@ -1,0 +1,544 @@
+// Bring Balduran's Seatower sahuagin up to Tactics Remix difficulty.
+
+// Workers remain below professional warriors.
+ACTION_FOR_EACH cre IN bsisagw1 bsisagw2 bsisagw3 BEGIN
+  COPY_EXISTING ~%cre%.cre~ ~override~
+    WRITE_BYTE  0x234  4  // Level
+    WRITE_BYTE  0x273  2  // Class (Fighter)
+    WRITE_SHORT 0x24  40  // HP
+    WRITE_SHORT 0x26  40
+    WRITE_BYTE  0x52  18  // THAC0
+    WRITE_BYTE  0x54  13  // Saves
+    WRITE_BYTE  0x55  15
+    WRITE_BYTE  0x56  14
+    WRITE_BYTE  0x57  16
+    WRITE_BYTE  0x58  16
+    WRITE_SHORT 0x46   8  // Natural AC
+    WRITE_SHORT 0x48   6  // Effective AC
+    WRITE_BYTE  0x238 17  // STR
+    WRITE_BYTE  0x23c 14  // DEX
+    WRITE_BYTE  0x23d 16  // CON
+    SET_BG2_PROFICIENCY ~PROFICIENCYSPEAR~ 1
+    SET_BG2_PROFICIENCY ~PROFICIENCYCROSSBOW~ 1
+    SET_BG2_PROFICIENCY ~PROFICIENCY2HANDED~ 1
+    WRITE_ASCII 0x268 ~moatk02~ #8 // Default script
+  BUT_ONLY
+END
+
+// The scout and ordinary followers share the same basic fighter statistics.
+ACTION_FOR_EACH cre IN bssahu03 bssahu04 bsisagr3 bsisagr4 bsisagb3 BEGIN
+  COPY_EXISTING ~%cre%.cre~ ~override~
+    WRITE_BYTE  0x234  6  // Level
+    WRITE_BYTE  0x273  2  // Class (Fighter)
+    WRITE_SHORT 0x24  60  // HP
+    WRITE_SHORT 0x26  60
+    WRITE_BYTE  0x52  15  // THAC0
+    WRITE_BYTE  0x54  10  // Saves
+    WRITE_BYTE  0x55  12
+    WRITE_BYTE  0x56  11
+    WRITE_BYTE  0x57  13
+    WRITE_BYTE  0x58  12
+    WRITE_SHORT 0x46   8  // Natural AC
+    WRITE_SHORT 0x48   5  // Effective AC
+    WRITE_BYTE  0x23a 10  // INT
+    WRITE_BYTE  0x23b 10  // WIS
+    WRITE_BYTE  0x23d 18  // CON
+    WRITE_BYTE  0x23e  9  // CHA
+    SET_BG2_PROFICIENCY ~PROFICIENCYCROSSBOW~ 1
+  BUT_ONLY
+END
+
+// The scout retains his story role and lack of equipment.
+COPY_EXISTING ~bssahu04.cre~ ~override~
+  WRITE_BYTE 0x238 18 // STR 18/60
+  WRITE_BYTE 0x239 60
+  WRITE_BYTE 0x23c 16 // DEX
+  SET_BG2_PROFICIENCY ~PROFICIENCYSPEAR~ 2
+  SET_BG2_PROFICIENCY ~PROFICIENCY2HANDED~ 1
+  WRITE_ASCII 0x268 ~moatk01~ #8
+BUT_ONLY
+
+// Setup guards and combat reinforcements.
+ACTION_FOR_EACH cre IN bsisagg3 bsisagg4 BEGIN
+  COPY_EXISTING ~%cre%.cre~ ~override~
+    WRITE_BYTE  0x234  7  // Level
+    WRITE_BYTE  0x273  2  // Class (Fighter)
+    WRITE_SHORT 0x24  70  // HP
+    WRITE_SHORT 0x26  70
+    WRITE_BYTE  0x52  14  // THAC0
+    WRITE_BYTE  0x54  10  // Saves
+    WRITE_BYTE  0x55  12
+    WRITE_BYTE  0x56  11
+    WRITE_BYTE  0x57  12
+    WRITE_BYTE  0x58  12
+    WRITE_SHORT 0x46   8  // Natural AC
+    WRITE_SHORT 0x48   5  // Effective AC
+    WRITE_BYTE  0x23a 10  // INT
+    WRITE_BYTE  0x23b 10  // WIS
+    WRITE_BYTE  0x23d 18  // CON
+    WRITE_BYTE  0x23e  9  // CHA
+  BUT_ONLY
+END
+
+// Ghrumshrtl's baronial guards.
+COPY_EXISTING ~bsisagb2.cre~ ~override~
+  WRITE_BYTE  0x234  8  // Level
+  WRITE_BYTE  0x273  2  // Class (Fighter)
+  WRITE_SHORT 0x24  80  // HP
+  WRITE_SHORT 0x26  80
+  WRITE_BYTE  0x52  13  // THAC0
+  WRITE_BYTE  0x54   9  // Saves
+  WRITE_BYTE  0x55  11
+  WRITE_BYTE  0x56  10
+  WRITE_BYTE  0x57  12
+  WRITE_BYTE  0x58  11
+  WRITE_SHORT 0x46   8  // Natural AC
+  WRITE_SHORT 0x48   5  // Effective AC
+  WRITE_BYTE  0x23a 10  // INT
+  WRITE_BYTE  0x23b 10  // WIS
+  WRITE_BYTE  0x23d 18  // CON
+  WRITE_BYTE  0x23e  9  // CHA
+BUT_ONLY
+
+// The second portal guard.
+COPY_EXISTING ~bsisagg2.cre~ ~override~
+  WRITE_BYTE  0x234  9  // Level
+  WRITE_BYTE  0x273  2  // Class (Fighter)
+  WRITE_SHORT 0x24  90  // HP
+  WRITE_SHORT 0x26  90
+  WRITE_BYTE  0x52  12  // THAC0
+  WRITE_BYTE  0x54   9  // Saves
+  WRITE_BYTE  0x55  11
+  WRITE_BYTE  0x56  10
+  WRITE_BYTE  0x57  12
+  WRITE_BYTE  0x58  11
+  WRITE_SHORT 0x46   8  // Natural AC
+  WRITE_SHORT 0x48   5  // Effective AC
+  WRITE_BYTE  0x23a 10  // INT
+  WRITE_BYTE  0x23b 10  // WIS
+  WRITE_BYTE  0x23d 18  // CON
+  WRITE_BYTE  0x23e  9  // CHA
+BUT_ONLY
+
+// Named leaders, the royal guard and Frohxlto's baronial guard.
+ACTION_FOR_EACH cre IN bssahu02 bsisagb1 bsisagg1 bsisagr1 bsisagr2 BEGIN
+  COPY_EXISTING ~%cre%.cre~ ~override~
+    WRITE_BYTE  0x234 10  // Level
+    WRITE_BYTE  0x273  2  // Class (Fighter)
+    WRITE_SHORT 0x24  93  // HP
+    WRITE_SHORT 0x26  93
+    WRITE_BYTE  0x52  11  // THAC0
+    WRITE_BYTE  0x54   8  // Saves
+    WRITE_BYTE  0x55  10
+    WRITE_BYTE  0x56   9
+    WRITE_BYTE  0x57  11
+    WRITE_BYTE  0x58  10
+    WRITE_SHORT 0x46   9  // Natural AC
+    WRITE_SHORT 0x48   5  // Effective AC
+    WRITE_BYTE  0x23d 18  // CON
+  BUT_ONLY
+END
+
+// Ordinary melee fighters use spears; stronger fighters upgrade them below.
+ACTION_FOR_EACH cre IN bssahu02 bsisagg1 bsisagg2 bsisagr1 bsisagr2 bsisagr3 bsisagb1 bsisagb3 BEGIN
+  COPY_EXISTING ~%cre%.cre~ ~override~
+    WRITE_BYTE 0x238 18 // STR 18/60
+    WRITE_BYTE 0x239 60
+    WRITE_BYTE 0x23c 16 // DEX
+    SET_BG2_PROFICIENCY ~PROFICIENCYSPEAR~ 3
+    SET_BG2_PROFICIENCY ~PROFICIENCYCROSSBOW~ 0
+    SET_BG2_PROFICIENCY ~PROFICIENCY2HANDED~ 2
+    WRITE_ASCII 0x268 ~moatk01~ #8
+    REMOVE_CRE_ITEM ~XBOW04~ ~XBOW01~ ~BOLT04~ ~BOLT01~
+    READ_LONG 0x2b8 item_slots_offset
+    WRITE_SHORT (item_slots_offset + 0x4c) 1 // Select the spear in weapon slot 2
+  BUT_ONLY
+END
+
+// Ordinary ranged fighters use biting bolts, retaining spears as a fallback.
+ACTION_FOR_EACH cre IN bssahu03 bsisagr4 bsisagg3 bsisagg4 bsisagb2 BEGIN
+  COPY_EXISTING ~%cre%.cre~ ~override~
+    WRITE_BYTE 0x238 17 // STR
+    WRITE_BYTE 0x239  0
+    WRITE_BYTE 0x23c 17 // DEX
+    SET_BG2_PROFICIENCY ~PROFICIENCYSPEAR~ 1
+    SET_BG2_PROFICIENCY ~PROFICIENCYCROSSBOW~ 3
+    SET_BG2_PROFICIENCY ~PROFICIENCY2HANDED~ 1
+    WRITE_ASCII 0x268 ~moatk02~ #8
+    READ_LONG 0x2b8 item_slots_offset
+    WRITE_SHORT (item_slots_offset + 0x4c) 0xffe8 // Select quiver 1 and its compatible ranged weapon
+  BUT_ONLY
+END
+
+// Professional melee fighters receive master spear proficiency.
+ACTION_FOR_EACH cre IN bssahu02 bsisagg1 bsisagg2 bsisagr1 bsisagr2 bsisagb1 BEGIN
+  COPY_EXISTING ~%cre%.cre~ ~override~
+    SET_BG2_PROFICIENCY ~PROFICIENCYSPEAR~ 5
+  BUT_ONLY
+END
+
+// Stronger ranged and melee guards.
+COPY_EXISTING ~bsisagb2.cre~ ~override~
+  WRITE_BYTE 0x238 18 // STR 18/01
+  WRITE_BYTE 0x239  1
+  WRITE_BYTE 0x23c 19 // DEX
+BUT_ONLY
+
+COPY_EXISTING ~bsisagg2.cre~ ~override~
+  WRITE_BYTE 0x238 18 // STR 18/91
+  WRITE_BYTE 0x239 91
+  WRITE_BYTE 0x23c 17 // DEX
+BUT_ONLY
+
+COPY_EXISTING ~bssahu02.cre~ ~override~
+  WRITE_LONG  0x14  1400 // XP
+  READ_LONG 0x2b8 item_slots_offset
+  WRITE_SHORT (item_slots_offset + 0x4c) 0 // Select the spear in weapon slot 1
+  WRITE_BYTE  0x238 18   // STR 18/91
+  WRITE_BYTE  0x239 91
+  WRITE_BYTE  0x23c 18   // DEX
+  WRITE_BYTE  0x23a 13   // INT
+  WRITE_BYTE  0x23b 12   // WIS
+  WRITE_BYTE  0x23e 16   // CHA
+BUT_ONLY
+
+COPY_EXISTING ~bsisagb1.cre~ ~override~
+  WRITE_LONG  0x14  1400 // XP
+  WRITE_BYTE  0x238 19   // STR
+  WRITE_BYTE  0x239  0
+  WRITE_BYTE  0x23c 18   // DEX
+  WRITE_BYTE  0x23a 13   // INT
+  WRITE_BYTE  0x23b 12   // WIS
+  WRITE_BYTE  0x23e 16   // CHA
+BUT_ONLY
+
+ACTION_FOR_EACH cre IN bsisagg1 bsisagr2 BEGIN
+  COPY_EXISTING ~%cre%.cre~ ~override~
+    WRITE_BYTE 0x238 18 // STR 18/91
+    WRITE_BYTE 0x239 91
+    WRITE_BYTE 0x23c 18 // DEX
+    WRITE_BYTE 0x23a 10 // INT
+    WRITE_BYTE 0x23b 10 // WIS
+    WRITE_BYTE 0x23e  9 // CHA
+  BUT_ONLY
+END
+
+COPY_EXISTING ~bsisagg1.cre~ ~override~
+  WRITE_LONG 0x14 1400 // XP
+  READ_LONG 0x2b8 item_slots_offset
+  WRITE_SHORT (item_slots_offset + 0x4c) 0 // Select the spear in weapon slot 1
+BUT_ONLY
+
+COPY_EXISTING ~bsisagr2.cre~ ~override~
+  WRITE_SHORT 0x246 0x4001 // Kit (Berserker)
+BUT_ONLY
+
+COPY_EXISTING ~bsisagr1.cre~ ~override~
+  WRITE_LONG  0x14   2000 // XP
+  WRITE_SHORT 0x246 0x4001 // Kit (Berserker)
+  WRITE_BYTE  0x238    19  // STR
+  WRITE_BYTE  0x239     0
+  WRITE_BYTE  0x23c    18  // DEX
+  WRITE_BYTE  0x23a     9  // INT
+  WRITE_BYTE  0x23b     9  // WIS
+  WRITE_BYTE  0x23e    16  // CHA
+BUT_ONLY
+
+// Ordinary Umberlee priestesses remain numerous but become real level-6
+// clerics instead of level-3 melee targets.
+COPY_EXISTING ~bsiprum1.cre~ ~override~
+  WRITE_BYTE  0x234   6 // Level
+  WRITE_SHORT 0x24   42 // HP
+  WRITE_SHORT 0x26   42
+  WRITE_BYTE  0x52   18 // THAC0
+  WRITE_BYTE  0x54    9 // Saves
+  WRITE_BYTE  0x55   13
+  WRITE_BYTE  0x56   12
+  WRITE_BYTE  0x57   15
+  WRITE_BYTE  0x58   14
+  WRITE_LONG  0x14  420 // XP
+  WRITE_ASCII 0x258 ~mocleric~ #8 // Race script
+  REMOVE_MEMORIZED_SPELL ~SPPR108~ ~SPPR113~ ~SPPR208~ ~SPPR212~ ~SPPR308~ ~SPPR312~
+  ADD_MEMORIZED_SPELL ~SPPR113~ #0 ~priest~ ( 2 ) // Doom
+  ADD_MEMORIZED_SPELL ~SPPR108~ #0 ~priest~ ( 1 ) // Remove Fear
+  ADD_MEMORIZED_SPELL ~SPPR208~ #1 ~priest~ ( 2 ) // Hold Person
+  ADD_MEMORIZED_SPELL ~SPPR212~ #1 ~priest~ ( 1 ) // Slow Poison
+  ADD_MEMORIZED_SPELL ~SPPR312~ #2 ~priest~ ( 1 ) // Strength of One
+  ADD_MEMORIZED_SPELL ~SPPR308~ #2 ~priest~ ( 1 ) // Remove Paralysis
+BUT_ONLY
+
+// Muryial follows Jalantha's cleric/thief template at level 10/4.
+COPY_EXISTING ~bsiprum2.cre~ ~override~
+  WRITE_BYTE  0x234   10 // Cleric level
+  WRITE_SHORT 0x24    54 // HP
+  WRITE_SHORT 0x26    54
+  WRITE_BYTE  0x52    14 // THAC0
+  WRITE_BYTE  0x54     6 // Saves
+  WRITE_BYTE  0x55    10
+  WRITE_BYTE  0x56     9
+  WRITE_BYTE  0x57    12
+  WRITE_BYTE  0x58    11
+  WRITE_LONG  0x14  2000 // XP
+  REMOVE_MEMORIZED_SPELL ~SPPR108~ ~SPPR113~ ~SPPR208~ ~SPPR212~ ~SPPR214~ ~SPPR301~ ~SPPR308~ ~SPPR312~ ~SPPR401~ ~SPPR404~ ~SPPR414~ ~SPPR417~ ~SPPR503~ ~SPPR510~
+  ADD_MEMORIZED_SPELL ~SPPR113~ #0 ~priest~ ( 3 ) // Doom
+  ADD_MEMORIZED_SPELL ~SPPR108~ #0 ~priest~ ( 1 ) // Remove Fear
+  ADD_MEMORIZED_SPELL ~SPPR208~ #1 ~priest~ ( 2 ) // Hold Person
+  ADD_MEMORIZED_SPELL ~SPPR212~ #1 ~priest~ ( 1 ) // Slow Poison
+  ADD_MEMORIZED_SPELL ~SPPR214~ #1 ~priest~ ( 1 ) // Draw Upon Holy Might
+  ADD_MEMORIZED_SPELL ~SPPR301~ #2 ~priest~ ( 1 ) // Animate Dead
+  ADD_MEMORIZED_SPELL ~SPPR312~ #2 ~priest~ ( 1 ) // Strength of One
+  ADD_MEMORIZED_SPELL ~SPPR308~ #2 ~priest~ ( 1 ) // Remove Paralysis
+  ADD_MEMORIZED_SPELL ~SPPR401~ #3 ~priest~ ( 1 ) // Cure Serious Wounds
+  ADD_MEMORIZED_SPELL ~SPPR414~ #3 ~priest~ ( 1 ) // Cause Serious Wounds
+  ADD_MEMORIZED_SPELL ~SPPR416~ #3 ~priest~ ( 1 ) // Cloak of Fear
+  ADD_MEMORIZED_SPELL ~SPPR503~ #4 ~priest~ ( 1 ) // Flame Strike
+  ADD_MEMORIZED_SPELL ~SPPR510~ #4 ~priest~ ( 1 ) // Cause Critical Wounds
+BUT_ONLY
+
+// Jalantha is the stronger optional high-priestess encounter at level 12/4.
+COPY_EXISTING ~jalant.cre~ ~override~
+  WRITE_BYTE  0x234   12 // Cleric level
+  WRITE_SHORT 0x24    64 // HP
+  WRITE_SHORT 0x26    64
+  WRITE_BYTE  0x52    14 // THAC0
+  WRITE_BYTE  0x54     6 // Saves
+  WRITE_BYTE  0x55    10
+  WRITE_BYTE  0x56     9
+  WRITE_BYTE  0x57    12
+  WRITE_BYTE  0x58    11
+  WRITE_LONG  0x14  3000 // XP
+  REMOVE_MEMORIZED_SPELL ~SPPR108~ ~SPPR113~ ~SPPR208~ ~SPPR212~ ~SPPR214~ ~SPPR301~ ~SPPR308~ ~SPPR311~ ~SPPR312~ ~SPPR401~ ~SPPR404~ ~SPPR414~ ~SPPR417~ ~SPPR503~ ~SPPR510~ ~SPPR608~ ~SPPR612~
+  ADD_MEMORIZED_SPELL ~SPPR113~ #0 ~priest~ ( 5 ) // Doom
+  ADD_MEMORIZED_SPELL ~SPPR108~ #0 ~priest~ ( 1 ) // Remove Fear
+  ADD_MEMORIZED_SPELL ~SPPR208~ #1 ~priest~ ( 3 ) // Hold Person
+  ADD_MEMORIZED_SPELL ~SPPR212~ #1 ~priest~ ( 1 ) // Slow Poison
+  ADD_MEMORIZED_SPELL ~SPPR214~ #1 ~priest~ ( 1 ) // Draw Upon Holy Might
+  ADD_MEMORIZED_SPELL ~SPPR301~ #2 ~priest~ ( 2 ) // Animate Dead
+  ADD_MEMORIZED_SPELL ~SPPR312~ #2 ~priest~ ( 1 ) // Strength of One
+  ADD_MEMORIZED_SPELL ~SPPR308~ #2 ~priest~ ( 1 ) // Remove Paralysis
+  ADD_MEMORIZED_SPELL ~SPPR311~ #2 ~priest~ ( 1 ) // Rigid Thinking
+  ADD_MEMORIZED_SPELL ~SPPR401~ #3 ~priest~ ( 1 ) // Cure Serious Wounds
+  ADD_MEMORIZED_SPELL ~SPPR414~ #3 ~priest~ ( 1 ) // Cause Serious Wounds
+  ADD_MEMORIZED_SPELL ~SPPR416~ #3 ~priest~ ( 1 ) // Cloak of Fear
+  ADD_MEMORIZED_SPELL ~SPPR503~ #4 ~priest~ ( 1 ) // Flame Strike
+  ADD_MEMORIZED_SPELL ~SPPR510~ #4 ~priest~ ( 1 ) // Cause Critical Wounds
+  ADD_MEMORIZED_SPELL ~SPPR608~ #5 ~priest~ ( 1 ) // Harm
+  ADD_MEMORIZED_SPELL ~SPPR612~ #5 ~priest~ ( 1 ) // Bolt of Glory
+BUT_ONLY
+
+// A melee Dagger +1 with the Poisoned Throwing Dagger's on-hit effects.
+COPY_EXISTING ~dagg02.itm~ ~override/skmaldgr.itm~
+  SAY 0x08 @26
+  SAY 0x0c @26
+  SAY 0x50 @27
+  SAY 0x54 @27
+  LPF ADD_ITEM_EFFECT INT_VAR type = 1 opcode = 324 target = 2 parameter2 = 55 timing = 0 resist_dispel = 2 duration = 0 probability1 = 100 STR_VAR resource = ~skmaldgr~ END
+  LPF ADD_ITEM_EFFECT INT_VAR type = 1 opcode = 324 target = 2 parameter2 = 77 timing = 0 resist_dispel = 2 duration = 0 probability1 = 100 STR_VAR resource = ~skmaldgr~ END
+  LPF ADD_ITEM_EFFECT INT_VAR type = 1 opcode = 25 target = 2 parameter1 = 2 parameter2 = 2 timing = 0 resist_dispel = 2 duration = 10 probability1 = 100 savingthrow = 4 END // 2 poison damage per second for 10 seconds
+  LPF ADD_ITEM_EFFECT INT_VAR type = 1 opcode = 142 target = 2 parameter2 = 6 timing = 0 resist_dispel = 2 duration = 10 probability1 = 100 savingthrow = 4 END // Poison icon
+BUT_ONLY
+
+// Mirror TR's weaker and stronger cult assassins (F/T 8/7 and 8/8),
+// but use two dagger pips and a more restrained 2.5 final APR.
+ACTION_FOR_EACH cre IN bsimalnt bsimaln2 BEGIN
+  COPY_EXISTING ~%cre%.cre~ ~override~
+    WRITE_BYTE  0x234   8  // Fighter level
+    WRITE_BYTE  0x273   9  // Class (Fighter/Thief)
+    WRITE_SHORT 0x246 0x400A // Kit (Assassin)
+    WRITE_LONG  0x14  300  // XP
+    WRITE_SHORT 0x24   48  // HP
+    WRITE_SHORT 0x26   48
+    WRITE_BYTE  0x52   13  // THAC0
+    WRITE_BYTE  0x53    7  // 1.5 base APR (2.5 with fighter/proficiency bonuses)
+    WRITE_BYTE  0x54   11  // Saves
+    WRITE_BYTE  0x55   12
+    WRITE_BYTE  0x56   13
+    WRITE_BYTE  0x57   14
+    WRITE_BYTE  0x58   12
+    WRITE_SHORT 0x46    6  // Natural AC
+    WRITE_SHORT 0x48    6  // Effective AC
+    WRITE_BYTE  0x23a  11  // INT
+    WRITE_BYTE  0x23b   9  // WIS
+    WRITE_BYTE  0x23c  18  // DEX
+    WRITE_BYTE  0x23e  11  // CHA
+    WRITE_BYTE  0x45  100  // Hide in Shadows
+    WRITE_BYTE  0x68  100  // Move Silently
+    SET_BG2_PROFICIENCY ~PROFICIENCYDAGGER~ 2
+    SET_BG2_PROFICIENCY ~PROFICIENCYCROSSBOW~ 0
+    SET_BG2_PROFICIENCY ~PROFICIENCYSINGLEWEAPON~ 2
+    SET_BG2_PROFICIENCY ~PROFICIENCYSPEAR~ 0
+    SET_BG2_PROFICIENCY ~PROFICIENCY2HANDED~ 0
+    WRITE_ASCII 0x260 ~thief4~ #8  // General script
+    WRITE_ASCII 0x268 ~moatk01~ #8 // Default script
+  BUT_ONLY
+END
+
+// Weaker malenti: CULTASS statistics and an ordinary Dagger +1.
+COPY_EXISTING ~bsimalnt.cre~ ~override~
+  WRITE_BYTE 0x235  7 // Thief level
+  WRITE_BYTE 0x238 10 // STR
+  WRITE_BYTE 0x239  0
+  WRITE_BYTE 0x23d  9 // CON
+  REPLACE_CRE_ITEM ~DAGG02~ #0 #0 #0 ~UNDROPPABLE~ ~WEAPON1~ EQUIP
+BUT_ONLY
+
+// Stronger malenti: CULTT3 statistics and the poisoned Dagger +1.
+COPY_EXISTING ~bsimaln2.cre~ ~override~
+  WRITE_BYTE 0x235  8 // Thief level
+  WRITE_BYTE 0x238 18 // STR 18/21
+  WRITE_BYTE 0x239 21
+  WRITE_BYTE 0x23d 17 // CON
+  REPLACE_CRE_ITEM ~SKMALDGR~ #0 #0 #0 ~UNDROPPABLE~ ~WEAPON1~ EQUIP
+BUT_ONLY
+
+// Replace the water-hole cave's four green slimes with ochre jellies.
+COPY_EXISTING ~bs0103.are~ ~override~
+  READ_LONG  0x54 actor_offset
+  READ_SHORT 0x58 actor_count
+  SET num_slimes = 0
+  FOR (index = 0; index < actor_count; ++index) BEGIN
+    SET actor = actor_offset + (index * 0x110)
+    READ_ASCII (actor + 0x80) cre (8) NULL
+    PATCH_IF (~%cre%~ STRING_EQUAL_CASE ~JELLYGR~) BEGIN
+      WRITE_ASCII (actor + 0x80) ~JELLOC~ #8
+      SET num_slimes += 1
+    END
+  END
+  PATCH_IF (num_slimes = 4) BEGIN
+    PATCH_PRINT ~sktweaks: BS0103 green slimes replaced with ochre jellies~
+  END ELSE BEGIN
+    PATCH_PRINT ~sktweaks: WARNING - BS0103 had %num_slimes% green slimes, expected 4~
+  END
+BUT_ONLY
+
+// The initial court uses neutral assassins with the original guards' hostility
+// trigger. The water hole and reinforcements retain hostile CREs.
+COPY_EXISTING ~bsimaln2.cre~ ~override/bsimaln3.cre~
+  WRITE_BYTE  0x270 128 // Neutral
+  WRITE_ASCII 0x248 ~bsisagg4~ #8 // Override script
+BUT_ONLY
+
+// Frohxlto's initial court: four guards and two neutral malenti assassins.
+// Each reinforcement wave substitutes malenti for existing guard spawns.
+COPY_EXISTING ~bs0101.bcs~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    COUNT_REGEXP_INSTANCES ~CreateCreature("bsisagg4",~ num_setup_guards
+    COUNT_REGEXP_INSTANCES ~CreateCreature("bsisagg3",~ num_reinforcements
+    PATCH_IF (num_setup_guards = 6) AND (num_reinforcements = 5) BEGIN
+      REPLACE_TEXTUALLY ~CreateCreature("bsisagg4",\[1479\.1694\],ENE)~ ~CreateCreature("bsimaln3",[1479.1694],ENE)~
+      REPLACE_TEXTUALLY ~CreateCreature("bsisagg4",\[1736\.1572\],W)~ ~CreateCreature("bsimaln3",[1736.1572],W)~
+      REPLACE_TEXTUALLY ~CreateCreature("bsisagg3",\[968\.1533\],NE)~ ~CreateCreature("bsimalnt",[968.1533],NE)~
+      REPLACE_TEXTUALLY ~CreateCreature("bsisagg3",\[1371\.1049\],S)~ ~CreateCreature("bsimaln2",[1371.1049],S)~
+      PATCH_PRINT ~sktweaks: BS0101 setup and reinforcement guards replaced with malenti~
+    END ELSE BEGIN
+      PATCH_WARN ~sktweaks: expected 6 setup and 5 reinforcement guards in BS0101, found %num_setup_guards% and %num_reinforcements% - spawns left unchanged (has Balduran's Seatower changed?)~
+    END
+  END
+BUT_ONLY
+
+// The portal, Ghrumshrtl and Frohxlto triggers keep independent five-creature
+// maxima: two guards plus one malenti, then one guard plus one biting-bolt
+// malenti. Shared coordinates are replaced in both applicable triggers.
+COPY_EXISTING ~bs0102.bcs~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    COUNT_REGEXP_INSTANCES ~CreateCreature("bsisagg3",~ num_reinforcements
+    PATCH_IF num_reinforcements = 15 BEGIN
+      REPLACE_TEXTUALLY ~CreateCreature("bsisagg3",\[1243\.2003\],NE)~ ~CreateCreature("bsimalnt",[1243.2003],NE)~
+      REPLACE_TEXTUALLY ~CreateCreature("bsisagg3",\[667\.2195\],NE)~ ~CreateCreature("bsimalnt",[667.2195],NE)~
+      REPLACE_TEXTUALLY ~CreateCreature("bsisagg3",\[528\.2303\],NE)~ ~CreateCreature("bsimaln2",[528.2303],NE)~
+      REPLACE_TEXTUALLY ~CreateCreature("bsisagg3",\[1117\.2106\],NE)~ ~CreateCreature("bsimaln2",[1117.2106],NE)~
+      PATCH_PRINT ~sktweaks: BS0102 reinforcement guards replaced with malenti~
+    END ELSE BEGIN
+      PATCH_WARN ~sktweaks: expected 15 reinforcement guards in BS0102, found %num_reinforcements% - spawns left unchanged (has Balduran's Seatower changed?)~
+    END
+  END
+BUT_ONLY
+
+// Sea Cave Priestess: Bassilus-derived spellbook scaled to level 10.
+// TR does not add spells to her original class-169 creature.
+COPY_EXISTING ~bssahu01.cre~ ~override~
+  WRITE_BYTE  0x234 10 // Level
+  WRITE_BYTE  0x273  3 // Class (Cleric)
+  WRITE_SHORT 0x24  74 // HP
+  WRITE_SHORT 0x26  74
+  WRITE_BYTE  0x52  14 // THAC0
+  WRITE_BYTE  0x54   6 // Saves
+  WRITE_BYTE  0x55  10
+  WRITE_BYTE  0x56   9
+  WRITE_BYTE  0x57  12
+  WRITE_BYTE  0x58  11
+  WRITE_SHORT 0x46   3 // Natural AC
+  WRITE_SHORT 0x48   1 // Effective AC
+  WRITE_LONG  0x14 950 // XP
+  WRITE_BYTE  0x238 13 // STR
+  WRITE_BYTE  0x239  0
+  WRITE_BYTE  0x23a 14 // INT
+  WRITE_BYTE  0x23b 18 // WIS
+  WRITE_BYTE  0x23c 15 // DEX
+  WRITE_BYTE  0x23d 16 // CON
+  WRITE_BYTE  0x23e 13 // CHA
+  SET_BG2_PROFICIENCY ~PROFICIENCYSPEAR~ 1
+  SET_BG2_PROFICIENCY ~PROFICIENCY2HANDED~ 1
+  WRITE_ASCII 0x258 ~mocleric~ #8 // Race script
+  WRITE_ASCII 0x268 ~moatk01~ #8  // Default script
+  REMOVE_MEMORIZED_SPELL ~SPPR103~ ~SPPR214~ ~SPPR302~ ~SPPR303~ ~SPPR309~ ~SPPR312~ ~SPPR401~ ~SPPR403~
+  ADD_MEMORIZED_SPELL ~SPPR113~ #0 ~priest~ ( 3 ) // Doom
+  ADD_MEMORIZED_SPELL ~SPPR108~ #0 ~priest~ ( 1 ) // Remove Fear
+  ADD_MEMORIZED_SPELL ~SPPR208~ #1 ~priest~ ( 3 ) // Hold Person
+  ADD_MEMORIZED_SPELL ~SPPR212~ #1 ~priest~ ( 1 ) // Slow Poison
+  ADD_MEMORIZED_SPELL ~SPPR312~ #2 ~priest~ ( 1 ) // Strength of One
+  ADD_MEMORIZED_SPELL ~SPPR308~ #2 ~priest~ ( 1 ) // Remove Paralysis
+  ADD_MEMORIZED_SPELL ~SPPR311~ #2 ~priest~ ( 1 ) // Rigid Thinking
+  ADD_MEMORIZED_SPELL ~SPPR401~ #3 ~priest~ ( 1 ) // Cure Serious Wounds
+  ADD_MEMORIZED_SPELL ~SPPR414~ #3 ~priest~ ( 1 ) // Cause Serious Wounds
+  ADD_MEMORIZED_SPELL ~SPPR404~ #3 ~priest~ ( 1 ) // Neutralize Poison
+  ADD_MEMORIZED_SPELL ~SPPR510~ #4 ~priest~ ( 1 ) // Cause Critical Wounds
+  ADD_MEMORIZED_SPELL ~SPPR503~ #4 ~priest~ ( 1 ) // Flame Strike
+BUT_ONLY
+
+// Priestess Ilxigantl: rebuild after either TR smarter-divine variant so
+// component 102 cannot leave duplicated or unsupported memorizations.
+COPY_EXISTING ~bsisagp1.cre~ ~override~
+  WRITE_BYTE  0x234  14 // Level
+  WRITE_BYTE  0x273   3 // Class (Cleric)
+  WRITE_SHORT 0x24   82 // HP
+  WRITE_SHORT 0x26   82
+  WRITE_BYTE  0x52   12 // THAC0
+  WRITE_BYTE  0x54    5 // Saves
+  WRITE_BYTE  0x55    9
+  WRITE_BYTE  0x56    8
+  WRITE_BYTE  0x57   11
+  WRITE_BYTE  0x58   10
+  WRITE_SHORT 0x46    3 // Natural AC
+  WRITE_SHORT 0x48    0 // Effective AC
+  WRITE_LONG  0x14 3000 // XP
+  WRITE_BYTE  0x238  18 // STR
+  WRITE_BYTE  0x239   0
+  WRITE_BYTE  0x23a  14 // INT
+  WRITE_BYTE  0x23b  18 // WIS
+  WRITE_BYTE  0x23c  16 // DEX
+  WRITE_BYTE  0x23d  18 // CON
+  WRITE_BYTE  0x23e  18 // CHA
+  SET_BG2_PROFICIENCY ~PROFICIENCYSPEAR~ 1
+  SET_BG2_PROFICIENCY ~PROFICIENCY2HANDED~ 1
+  WRITE_ASCII 0x258 ~mocleric~ #8 // Race script
+  WRITE_ASCII 0x268 ~moatk01~ #8  // Default script
+  REMOVE_MEMORIZED_SPELL ~SPPR103~ ~SPPR108~ ~SPPR113~ ~SPPR203~ ~SPPR208~ ~SPPR211~ ~SPPR212~ ~SPPR308~ ~SPPR310~ ~SPPR312~ ~SPPR315~ ~SPPR401~ ~SPPR404~ ~SPPR405~ ~SPPR409~ ~SPPR414~ ~SPPR417~ ~SPPR503~ ~SPPR510~ ~SPPR511~ ~SPPR698~
+  ADD_MEMORIZED_SPELL ~SPPR113~ #0 ~priest~ ( 5 ) // Doom
+  ADD_MEMORIZED_SPELL ~SPPR108~ #0 ~priest~ ( 1 ) // Remove Fear
+  ADD_MEMORIZED_SPELL ~SPPR208~ #1 ~priest~ ( 5 ) // Hold Person
+  ADD_MEMORIZED_SPELL ~SPPR212~ #1 ~priest~ ( 1 ) // Slow Poison
+  ADD_MEMORIZED_SPELL ~SPPR312~ #2 ~priest~ ( 1 ) // Strength of One
+  ADD_MEMORIZED_SPELL ~SPPR308~ #2 ~priest~ ( 1 ) // Remove Paralysis
+  ADD_MEMORIZED_SPELL ~SPPR311~ #2 ~priest~ ( 4 ) // Rigid Thinking
+  ADD_MEMORIZED_SPELL ~SPPR401~ #3 ~priest~ ( 1 ) // Cure Serious Wounds
+  ADD_MEMORIZED_SPELL ~SPPR414~ #3 ~priest~ ( 2 ) // Cause Serious Wounds
+  ADD_MEMORIZED_SPELL ~SPPR404~ #3 ~priest~ ( 1 ) // Neutralize Poison
+  ADD_MEMORIZED_SPELL ~SPPR416~ #3 ~priest~ ( 1 ) // Cloak of Fear
+  ADD_MEMORIZED_SPELL ~SPPR503~ #4 ~priest~ ( 1 ) // Flame Strike
+  ADD_MEMORIZED_SPELL ~SPPR512~ #4 ~priest~ ( 1 ) // Greater Command
+  ADD_MEMORIZED_SPELL ~SPPR511~ #4 ~priest~ ( 1 ) // Slay Living
+  ADD_MEMORIZED_SPELL ~SPPR608~ #5 ~priest~ ( 1 ) // Harm
+  ADD_MEMORIZED_SPELL ~SPPR612~ #5 ~priest~ ( 1 ) // Bolt of Glory
+  ADD_MEMORIZED_SPELL ~SPPR709~ #6 ~priest~ ( 1 ) // Confusion
+BUT_ONLY

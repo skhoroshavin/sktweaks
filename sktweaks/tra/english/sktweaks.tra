@@ -16,5 +16,29 @@
 @15 = ~General tweaks~
 @16 = ~TR crossmod tweaks~
 @17 = ~Requires Tactics Remix Smarter Mages component~
-@18 = ~Wand of Fire with Forgotten Armament: don't fall back to Scorcher after rest~
+@18 = ~Wand of Fire with Forgotten Armament: always fall back to Fireball after rest~
 @19 = ~World-message pulse hook not found~
+@20 = ~Balduran's Seatower with Tactics Remix~
+@21 = ~Requires Balduran's Seatower core component~
+@22 = ~Requires Tactics Remix Improved Generic Enemies~
+@23 = ~Requires Tactics Remix smarter divine AI~
+@24 = ~Niklos approaches the party on sight~
+@25 = ~Requires Niklos~
+@26 = ~Poisoned Dagger +1~
+@27 = ~A thin coating of poison has been applied to this dagger, making it a lethal tool in the hands of trained assassins.
+
+STATISTICS:
+
+Combat abilities:
+– Hit target takes 2 points of poison damage per second for 10 seconds (Save vs. Death negates)
+
+Damage: 1d4+1
+THAC0: +1
+Damage type: piercing
+Speed Factor: 1
+Proficiency Type: Dagger
+Type: One-handed
+Requires:
+ 3 Strength
+
+Weight: 1~

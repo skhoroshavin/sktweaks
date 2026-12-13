@@ -16,5 +16,29 @@
 @15 = ~Allgemeine Anpassungen~
 @16 = ~TR-Crossmod-Anpassungen~
 @17 = ~Benoetigt Tactics Remix: Kluegere Magier~
-@18 = ~Stab des Feuers mit Forgotten Armament: nach dem Rasten nicht zu Agannazars Flamme wechseln~
+@18 = ~Stab des Feuers mit Forgotten Armament: nach dem Rasten immer zu Feuerball wechseln~
 @19 = ~Pulse-Hook der Weltnachrichten nicht gefunden~
+@20 = ~Balduran's Seatower mit Tactics Remix~
+@21 = ~Benoetigt die Hauptkomponente von Balduran's Seatower~
+@22 = ~Benoetigt Tactics Remix: verbesserte allgemeine Gegner~
+@23 = ~Benoetigt Tactics Remix: intelligente goettliche Zauberwirker~
+@24 = ~Niklos spricht die Gruppe bei Sichtkontakt von selbst an~
+@25 = ~Benoetigt Niklos~
+@26 = ~Vergifteter Dolch +1~
+@27 = ~Eine dünne Schicht aus Gift wurde auf diesen Dolch aufgetragen, was ihn in der Hand eines ausgebildeten Attentäters zu einer tödlichen Waffe macht.
+
+EIGENSCHAFTEN:
+
+Kampffähigkeiten:
+– Getroffenes Ziel steckt 10 Sekunden lang 2 Punkte Giftschaden pro Sekunde ein (Aufgehoben durch Rettung gg. Tod)
+
+ETW0-Bonus: -1
+Schaden: 1W4 +1
+Schadensart: Stich
+Initiativefaktor: 1
+Fertigkeit: Dolch
+Typ: 1-händig
+Mindeststärke:
+ 3
+
+Gewicht: 1~

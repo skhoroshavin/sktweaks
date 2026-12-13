@@ -1,4 +1,5 @@
-local wandsState = { slots = {} }
+local wandsState = {}
+local fireballAbility = 2
 
 local function wandAbility(slot)
   if not slot or not slot.item or not slot.abilities then return nil end
@@ -12,24 +13,19 @@ local function wandAbility(slot)
   return res, nil
 end
 
-local function processSlot(slot, needRestore)
-  local character = characters[slot.characterId]
-  if not character or not character.equipment then return nil end
+local function processSlot(characterId, slotNumber)
+  local character = characters[characterId]
+  if not character or not character.equipment then return end
 
-  local equipmentSlot = character.equipment[slot.slotName]
-
+  local slotName = "personal" .. slotNumber
+  local equipmentSlot = character.equipment[slotName]
   local res, selected = wandAbility(equipmentSlot)
-  local saved = slot.current
-  if not res then return nil end
+  if not res or selected == fireballAbility then return end
 
-  if needRestore and saved and saved.res == res and saved.ability then
-    local ability = equipmentSlot.abilities[saved.ability]
-    if ability then
-      Infinity_SelectItemAbility(saved.ability - 1, ability.itemNum, equipmentSlot.id)
-      selected = saved.ability
-    end
+  local ability = equipmentSlot.abilities[fireballAbility]
+  if ability then
+    Infinity_SelectItemAbility(fireballAbility - 1, ability.itemNum, equipmentSlot.id)
   end
-  return { res = res, ability = selected }
 end
 
 function sktweaksWandPulse()
@@ -42,20 +38,15 @@ function sktweaksWandPulse()
 
   local hour = timer:GetCurrentHour()
   local needRestore = wandsState.lastHour and hour > wandsState.lastHour + 4
-  Infinity_ActivateInventory()
+  wandsState.lastHour = hour
+  if not needRestore then return shouldPulse end
 
-  local activeSlots = {}
+  Infinity_ActivateInventory()
   for characterId in pairs(characters) do
     for slotNumber = 0, 2 do
-      local slotName = "personal" .. slotNumber
-      local key = characterId .. ":" .. slotName
-      local slot = wandsState.slots[key] or { characterId = characterId, slotName = slotName }
-      slot.current = processSlot(slot, needRestore)
-      activeSlots[key] = slot
+      processSlot(characterId, slotNumber)
     end
   end
 
-  wandsState.slots = activeSlots
-  wandsState.lastHour = hour
   return shouldPulse
 end
