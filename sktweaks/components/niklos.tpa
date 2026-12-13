@@ -1,0 +1,15 @@
+// Niklos's on-sight approach is missing (his script only carries the
+// self-removal block); restore walking up and offering his master's meeting.
+
+<<<<<<<< sktweaks/inlined/niklos.baf
+IF
+	See([PC])
+	NumTimesTalkedTo(0)
+THEN
+	RESPONSE #100
+		MoveToObject([PC])
+		Dialogue([PC])
+END
+>>>>>>>>
+
+EXTEND_TOP ~NIKLOS.BCS~ ~sktweaks/inlined/niklos.baf~

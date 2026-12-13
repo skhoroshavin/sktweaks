@@ -10,12 +10,14 @@ Install after Tactics Remix (if you have it), but before Forgotten Armament comp
 - **Fix Imoen BG2 portrait with I4E and EET mods**: Fixes Imoen keeping her SoD portrait in BG2 when Imoen4Ever's SoD component is installed. This should really be fixed in EET and/or Imoen4Ever directly, but I'm not up to that task right now.
 - **Slow down reputation gains**: Reduces ordinary reputation gains to one quarter without randomness, unlike the similar SCS component.
 - **Nerf Silke**: Keeps the Silke fight winnable for a beginning party with Tactics Remix installed.
-- **Wand of Fire with Forgotten Armament: don't fall back to Scorcher after rest**: Stops the Wand of Fire from switching to Scorcher mode after every rest when Forgotten Armament's Rechargeable Wands component is installed.
+- **Wand of Fire with Forgotten Armament: always fall back to Fireball after rest**: Selects Fireball after every rest when Forgotten Armament's Rechargeable Wands component resets the Wand of Fire to Scorcher mode.
+- **Niklos approaches the party on sight**: Makes Niklos walk up to the party and start dialogue when he first sees them.
 
 ## Crossmod components
 
 - **The Calling: The Gnoll Fortress with Tactics Remix**: Brings new gnoll stronghold quest closer to the difficulty of Tactics Remix's Improved Stronghold component.
 - **Ascalon's Questpack: A Feast for the Gnolls with Tactics Remix**: Moves quest item to an existing boss instead of creating yet another one.
+- **Balduran's Seatower with Tactics Remix**: Increases the difficulty of sahuagin-related encounters and makes malenti behavior very distinct.
 
 ## License
 

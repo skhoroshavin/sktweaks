@@ -1,0 +1,6 @@
+# Changelog
+
+## 2.0
+
+- **Niklos approaches the party on sight**: Makes Niklos walk up to the party and start dialogue when he first sees them.
+- **Balduran's Seatower with Tactics Remix**: Increases the difficulty of sahuagin-related encounters and makes malenti behavior very distinct.
