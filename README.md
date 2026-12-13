@@ -2,7 +2,7 @@
 
 A BGEE/BG2EE mod with a collection of tweaks, mainly for an EET install with Tactics Remix, ranging from QoL improvements to cross-mod patches that bring some mods closer to TR difficulty.
 
-Install after Tactics Remix (if you have it), but before Forgotten Armament components intended to be installed after Tactics Remix.
+Install after Tactics Remix (if you have it), but before Skills and Abilities.
 
 ## Generic components
 
