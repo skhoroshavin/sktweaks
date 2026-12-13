@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1
+
+- Reworks Balduran's Seatower's portal-room defense with stronger aquatic and undead creatures.
+
 ## 2.0
 
 - **Niklos approaches the party on sight**: Makes Niklos walk up to the party and start dialogue when he first sees them.

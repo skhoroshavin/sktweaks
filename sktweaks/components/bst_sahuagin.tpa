@@ -244,6 +244,45 @@ COPY_EXISTING ~bsisagr1.cre~ ~override~
   WRITE_BYTE  0x23e    16  // CHA
 BUT_ONLY
 
+// Arena defense waves: replace the monsters without changing spawn counts,
+// coordinates, death variables or the shell horn's kill behavior.
+ACTION_FOR_EACH cre IN bsislkt1 bsislkt2 bsislkt3 BEGIN
+  COPY_EXISTING ~bsilcdn1.cre~ ~override/%cre%.cre~
+    WRITE_ASCII 0x248 ~bsiardsp~ #8 // Override script
+    WRITE_ASCII 0x258 ~~ #8 // Clear the Old Temple quest race script
+    WRITE_ASCII 0x280 ~bsislktn~ #32 // Death variable
+    REMOVE_CRE_ITEM ~RNDTRE04~ ~RNDTRE08~
+  BUT_ONLY
+END
+
+COPY ~sktweaks/baf/bsiotyug.baf~ ~override/bsiotyug.bcs~
+  COMPILE_BAF_TO_BCS
+
+COPY_EXISTING ~bsiotyug.cre~ ~override~
+  WRITE_ASCII 0x260 ~bsiotyug~ #8 // General script: Insect Plague on death
+BUT_ONLY
+
+COPY_EXISTING ~bsseatrl.cre~ ~override/bsietter.cre~
+  WRITE_ASCII 0x248 ~bsiardsp~ #8
+  WRITE_ASCII 0x280 ~bsietter~ #32
+  REMOVE_CRE_ITEM ~BSWNCHFT~
+BUT_ONLY
+
+COPY_EXISTING ~bsilcdn2.cre~ ~override/bsispphs.cre~
+  WRITE_BYTE  0x270 255  // Enemy (the Old Temple source is neutral)
+  WRITE_ASCII 0x248 ~bsiardsp~ #8
+  WRITE_ASCII 0x258 ~~ #8 // Clear the Old Temple quest race script
+  WRITE_ASCII 0x260 ~~ #8 // Clear the wandering class script
+  WRITE_ASCII 0x280 ~bsispphs~ #32
+  REMOVE_CRE_ITEM ~RNDTRE04~ ~RNDTRE08~
+BUT_ONLY
+
+COPY_EXISTING ~ghoullor.cre~ ~override/bsisppha.cre~
+  WRITE_ASCII 0x248 ~bsiardsp~ #8
+  WRITE_ASCII 0x280 ~bsispphs~ #32
+  REMOVE_CRE_ITEM ~RNDTRE04~ ~RNDTRE08~
+BUT_ONLY
+
 // Ordinary Umberlee priestesses remain numerous but become real level-6
 // clerics instead of level-3 melee targets.
 COPY_EXISTING ~bsiprum1.cre~ ~override~

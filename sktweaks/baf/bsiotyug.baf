@@ -1,0 +1,6 @@
+IF
+  Die()
+THEN
+  RESPONSE #100
+    ReallyForceSpellDead(Myself,CLERIC_INSECT_PLAGUE)
+END

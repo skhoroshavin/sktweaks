@@ -17,7 +17,7 @@ Install after Tactics Remix (if you have it), but before Skills and Abilities.
 
 - **The Calling: The Gnoll Fortress with Tactics Remix**: Brings new gnoll stronghold quest closer to the difficulty of Tactics Remix's Improved Stronghold component.
 - **Ascalon's Questpack: A Feast for the Gnolls with Tactics Remix**: Moves quest item to an existing boss instead of creating yet another one.
-- **Balduran's Seatower with Tactics Remix**: Increases the difficulty of sahuagin-related encounters and makes malenti behavior very distinct.
+- **Balduran's Seatower with Tactics Remix**: Increases the difficulty of Balduran's Seatower encounters and makes malenti behavior very distinct.
 
 ## License
 
