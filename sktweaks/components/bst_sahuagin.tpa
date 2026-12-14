@@ -283,6 +283,61 @@ COPY_EXISTING ~ghoullor.cre~ ~override/bsisppha.cre~
   REMOVE_CRE_ITEM ~RNDTRE04~ ~RNDTRE08~
 BUT_ONLY
 
+///////////////////////////////////////////////////////////////////////////
+// Dlusker family tomb (ys0117)                                         //
+///////////////////////////////////////////////////////////////////////////
+
+// Lord Dlusker: Zombie Lord stats, while retaining his quest equipment.
+COPY_EXISTING ~bsrsd04.cre~ ~override~
+  WRITE_BYTE  0x234 5  // Level
+  WRITE_SHORT 0x24  48 // HP
+  WRITE_SHORT 0x26  48
+  WRITE_BYTE  0x52  15 // THAC0
+  WRITE_BYTE  0x53  2  // APR
+  WRITE_BYTE  0x48  6  // AC
+  WRITE_BYTE  0x54  11 // Saves
+  WRITE_BYTE  0x55  13
+  WRITE_BYTE  0x56  12
+  WRITE_BYTE  0x57  13
+  WRITE_BYTE  0x58  14
+  WRITE_BYTE  0x238 18 // STR, DEX, CON
+  WRITE_BYTE  0x23c 10
+  WRITE_BYTE  0x23d 10
+  WRITE_BYTE  0x5a  100 // Cold and electricity resistance
+  WRITE_BYTE  0x5b  100
+  WRITE_BYTE  0x5d  10  // Magic resistance
+  WRITE_BYTE  0x62  50  // Piercing and missile resistance
+  WRITE_BYTE  0x63  80
+  WRITE_LONG  0x14  650 // XP
+  REPLACE_CRE_ITEM ~GHAST1~ #0 #0 #0 ~UNSTEALABLE&UNDROPPABLE~ ~WEAPON1~ EQUIP
+  ADD_CRE_ITEM ~RING95~ #0 #0 #0 ~UNSTEALABLE&UNDROPPABLE~ ~RRING~ EQUIP
+BUT_ONLY
+
+// Lord Aldabert: Shadow Fiend durability, original wraith attack and 2 APR.
+COPY_EXISTING ~bsrsd05.cre~ ~override~
+  WRITE_BYTE  0x234 5  // Level
+  WRITE_SHORT 0x24  60 // HP
+  WRITE_SHORT 0x26  60
+  WRITE_BYTE  0x52  9  // THAC0
+  WRITE_BYTE  0x53  2  // APR
+  WRITE_BYTE  0x48  1  // AC
+  WRITE_BYTE  0x54  13 // Saves
+  WRITE_BYTE  0x55  15
+  WRITE_BYTE  0x56  14
+  WRITE_BYTE  0x57  16
+  WRITE_BYTE  0x58  16
+  WRITE_BYTE  0x59  100 // Fire, cold, electricity and acid resistance
+  WRITE_BYTE  0x5a  100
+  WRITE_BYTE  0x5b  128
+  WRITE_BYTE  0x5c  100
+  WRITE_BYTE  0x60  30 // Physical resistances
+  WRITE_BYTE  0x61  30
+  WRITE_BYTE  0x62  30
+  WRITE_BYTE  0x63  30
+  WRITE_LONG  0x14  2000 // XP
+  ADD_CRE_ITEM ~RING95~ #0 #0 #0 ~UNSTEALABLE&UNDROPPABLE~ ~AMULET~ EQUIP
+BUT_ONLY
+
 // Ordinary Umberlee priestesses remain numerous but become real level-6
 // clerics instead of level-3 melee targets.
 COPY_EXISTING ~bsiprum1.cre~ ~override~
