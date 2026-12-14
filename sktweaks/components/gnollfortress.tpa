@@ -121,8 +121,6 @@ COPY_EXISTING ~cd51gho.cre~ ~override~
   REPLACE_CRE_ITEM ~SKGHATK~ #0 #0 #0 ~UNDROPPABLE~ ~WEAPON1~ EQUIP
   ADD_CRE_ITEM ~IMMUNE1~ #0 #0 #0 ~UNDROPPABLE~ ~RRING~ EQUIP
   LPF ADD_CRE_EFFECT INT_VAR opcode = 31  target = 1 parameter1 = 50 parameter2 = 1 timing = 9 resist_dispel = 0 probability1 = 100 END // Magic damage resistance
-  LPF ADD_CRE_EFFECT INT_VAR opcode = 101 target = 0 parameter2 = 25  timing = 9 resist_dispel = 0 probability1 = 100 END // Poison immunity
-  LPF ADD_CRE_EFFECT INT_VAR opcode = 173 target = 0 parameter1 = 100 timing = 9 resist_dispel = 0 probability1 = 100 END // Prevent poison
   LPF ADD_CRE_EFFECT INT_VAR opcode = 169 target = 0 parameter2 = 6   timing = 9 resist_dispel = 0 probability1 = 100 END // Icons
   LPF ADD_CRE_EFFECT INT_VAR opcode = 169 target = 0 parameter2 = 137 timing = 9 resist_dispel = 0 probability1 = 100 END
 BUT_ONLY
