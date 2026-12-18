@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Align party members' XP with main character**: Makes it possible to change party composition without major XP loss.
+
 ## 2.1
 
 - Reworks Balduran's Seatower's portal-room defense with stronger aquatic and undead creatures.

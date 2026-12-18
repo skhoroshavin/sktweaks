@@ -1,0 +1,1837 @@
+// Party XP grid. GLOBAL updates take effect on the next script pass.
+IF
+  OR(2)
+    Global("SK#XP5","GLOBAL",0)
+    GlobalTimerExpired("SK#XP5","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobal("SK#XPELIGIBLE2","GLOBAL",1)
+    SetGlobal("SK#XPELIGIBLE3","GLOBAL",1)
+    SetGlobal("SK#XPELIGIBLE4","GLOBAL",1)
+    SetGlobal("SK#XPELIGIBLE5","GLOBAL",1)
+    SetGlobal("SK#XPELIGIBLE6","GLOBAL",1)
+    SetGlobal("SK#XPPHASE","GLOBAL",1)
+    SetGlobalTimer("SK#XP5","GLOBAL",5)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",1)
+  OR(6)
+    OriginalClass(Player2Fill,FIGHTER)
+    OriginalClass(Player2Fill,RANGER)
+    OriginalClass(Player2Fill,CLERIC)
+    OriginalClass(Player2Fill,DRUID)
+    OriginalClass(Player2Fill,THIEF)
+    OriginalClass(Player2Fill,MAGE)
+  !Name("Anomen",Player2Fill)
+  !Name("Nalia",Player2Fill)
+THEN
+  RESPONSE #100
+    SetGlobal("SK#XPELIGIBLE2","GLOBAL",0)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",1)
+  OR(2)
+    Name("Imoen",Player2Fill)
+    Name("Imoen2",Player2Fill)
+  XPGT(Player1,750000)
+THEN
+  RESPONSE #100
+    SetGlobal("SK#XPELIGIBLE2","GLOBAL",1)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",1)
+  !CheckStat(Player2Fill,0,LEVELDRAIN)
+THEN
+  RESPONSE #100
+    SetGlobal("SK#XPELIGIBLE2","GLOBAL",0)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",1)
+  OR(6)
+    OriginalClass(Player3Fill,FIGHTER)
+    OriginalClass(Player3Fill,RANGER)
+    OriginalClass(Player3Fill,CLERIC)
+    OriginalClass(Player3Fill,DRUID)
+    OriginalClass(Player3Fill,THIEF)
+    OriginalClass(Player3Fill,MAGE)
+  !Name("Anomen",Player3Fill)
+  !Name("Nalia",Player3Fill)
+THEN
+  RESPONSE #100
+    SetGlobal("SK#XPELIGIBLE3","GLOBAL",0)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",1)
+  OR(2)
+    Name("Imoen",Player3Fill)
+    Name("Imoen2",Player3Fill)
+  XPGT(Player1,750000)
+THEN
+  RESPONSE #100
+    SetGlobal("SK#XPELIGIBLE3","GLOBAL",1)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",1)
+  !CheckStat(Player3Fill,0,LEVELDRAIN)
+THEN
+  RESPONSE #100
+    SetGlobal("SK#XPELIGIBLE3","GLOBAL",0)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",1)
+  OR(6)
+    OriginalClass(Player4Fill,FIGHTER)
+    OriginalClass(Player4Fill,RANGER)
+    OriginalClass(Player4Fill,CLERIC)
+    OriginalClass(Player4Fill,DRUID)
+    OriginalClass(Player4Fill,THIEF)
+    OriginalClass(Player4Fill,MAGE)
+  !Name("Anomen",Player4Fill)
+  !Name("Nalia",Player4Fill)
+THEN
+  RESPONSE #100
+    SetGlobal("SK#XPELIGIBLE4","GLOBAL",0)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",1)
+  OR(2)
+    Name("Imoen",Player4Fill)
+    Name("Imoen2",Player4Fill)
+  XPGT(Player1,750000)
+THEN
+  RESPONSE #100
+    SetGlobal("SK#XPELIGIBLE4","GLOBAL",1)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",1)
+  !CheckStat(Player4Fill,0,LEVELDRAIN)
+THEN
+  RESPONSE #100
+    SetGlobal("SK#XPELIGIBLE4","GLOBAL",0)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",1)
+  OR(6)
+    OriginalClass(Player5Fill,FIGHTER)
+    OriginalClass(Player5Fill,RANGER)
+    OriginalClass(Player5Fill,CLERIC)
+    OriginalClass(Player5Fill,DRUID)
+    OriginalClass(Player5Fill,THIEF)
+    OriginalClass(Player5Fill,MAGE)
+  !Name("Anomen",Player5Fill)
+  !Name("Nalia",Player5Fill)
+THEN
+  RESPONSE #100
+    SetGlobal("SK#XPELIGIBLE5","GLOBAL",0)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",1)
+  OR(2)
+    Name("Imoen",Player5Fill)
+    Name("Imoen2",Player5Fill)
+  XPGT(Player1,750000)
+THEN
+  RESPONSE #100
+    SetGlobal("SK#XPELIGIBLE5","GLOBAL",1)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",1)
+  !CheckStat(Player5Fill,0,LEVELDRAIN)
+THEN
+  RESPONSE #100
+    SetGlobal("SK#XPELIGIBLE5","GLOBAL",0)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",1)
+  OR(6)
+    OriginalClass(Player6Fill,FIGHTER)
+    OriginalClass(Player6Fill,RANGER)
+    OriginalClass(Player6Fill,CLERIC)
+    OriginalClass(Player6Fill,DRUID)
+    OriginalClass(Player6Fill,THIEF)
+    OriginalClass(Player6Fill,MAGE)
+  !Name("Anomen",Player6Fill)
+  !Name("Nalia",Player6Fill)
+THEN
+  RESPONSE #100
+    SetGlobal("SK#XPELIGIBLE6","GLOBAL",0)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",1)
+  OR(2)
+    Name("Imoen",Player6Fill)
+    Name("Imoen2",Player6Fill)
+  XPGT(Player1,750000)
+THEN
+  RESPONSE #100
+    SetGlobal("SK#XPELIGIBLE6","GLOBAL",1)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",1)
+  !CheckStat(Player6Fill,0,LEVELDRAIN)
+THEN
+  RESPONSE #100
+    SetGlobal("SK#XPELIGIBLE6","GLOBAL",0)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("SK#XPPHASE","GLOBAL",2)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE2","GLOBAL",1)
+  XPGT(Player1,1999)
+  XPLT(Player1,4000)
+  XPLT(Player2Fill,2000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player2Fill,XP,2000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE2","GLOBAL",1)
+  XPGT(Player1,3999)
+  XPLT(Player1,8000)
+  XPLT(Player2Fill,4000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player2Fill,XP,4000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE2","GLOBAL",1)
+  XPGT(Player1,7999)
+  XPLT(Player1,16000)
+  XPLT(Player2Fill,8000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player2Fill,XP,8000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE2","GLOBAL",1)
+  XPGT(Player1,15999)
+  XPLT(Player1,32000)
+  XPLT(Player2Fill,16000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player2Fill,XP,16000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE2","GLOBAL",1)
+  XPGT(Player1,31999)
+  XPLT(Player1,64000)
+  XPLT(Player2Fill,32000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player2Fill,XP,32000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE2","GLOBAL",1)
+  XPGT(Player1,63999)
+  XPLT(Player1,90000)
+  XPLT(Player2Fill,64000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player2Fill,XP,64000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE2","GLOBAL",1)
+  XPGT(Player1,89999)
+  XPLT(Player1,110000)
+  XPLT(Player2Fill,90000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player2Fill,XP,90000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE2","GLOBAL",1)
+  XPGT(Player1,109999)
+  XPLT(Player1,135000)
+  XPLT(Player2Fill,110000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player2Fill,XP,110000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE2","GLOBAL",1)
+  XPGT(Player1,134999)
+  XPLT(Player1,161000)
+  XPLT(Player2Fill,135000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player2Fill,XP,135000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE2","GLOBAL",1)
+  XPGT(Player1,160999)
+  XPLT(Player1,200000)
+  XPLT(Player2Fill,161000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player2Fill,XP,161000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE2","GLOBAL",1)
+  XPGT(Player1,199999)
+  XPLT(Player1,250000)
+  XPLT(Player2Fill,200000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player2Fill,XP,200000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE2","GLOBAL",1)
+  XPGT(Player1,249999)
+  XPLT(Player1,300000)
+  XPLT(Player2Fill,250000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player2Fill,XP,250000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE2","GLOBAL",1)
+  XPGT(Player1,299999)
+  XPLT(Player1,375000)
+  XPLT(Player2Fill,300000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player2Fill,XP,300000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE2","GLOBAL",1)
+  XPGT(Player1,374999)
+  XPLT(Player1,500000)
+  XPLT(Player2Fill,375000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player2Fill,XP,375000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE2","GLOBAL",1)
+  XPGT(Player1,499999)
+  XPLT(Player1,750000)
+  XPLT(Player2Fill,500000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player2Fill,XP,500000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE2","GLOBAL",1)
+  XPGT(Player1,749999)
+  XPLT(Player1,1000000)
+  XPLT(Player2Fill,750000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player2Fill,XP,750000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE2","GLOBAL",1)
+  XPGT(Player1,999999)
+  XPLT(Player1,1250000)
+  XPLT(Player2Fill,1000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player2Fill,XP,1000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE2","GLOBAL",1)
+  XPGT(Player1,1249999)
+  XPLT(Player1,1500000)
+  XPLT(Player2Fill,1250000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player2Fill,XP,1250000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE2","GLOBAL",1)
+  XPGT(Player1,1499999)
+  XPLT(Player1,2000000)
+  XPLT(Player2Fill,1500000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player2Fill,XP,1500000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE2","GLOBAL",1)
+  XPGT(Player1,1999999)
+  XPLT(Player1,2500000)
+  XPLT(Player2Fill,2000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player2Fill,XP,2000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE2","GLOBAL",1)
+  XPGT(Player1,2499999)
+  XPLT(Player1,3000000)
+  XPLT(Player2Fill,2500000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player2Fill,XP,2500000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE2","GLOBAL",1)
+  XPGT(Player1,2999999)
+  XPLT(Player1,4000000)
+  XPLT(Player2Fill,3000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player2Fill,XP,3000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE2","GLOBAL",1)
+  XPGT(Player1,3999999)
+  XPLT(Player1,5000000)
+  XPLT(Player2Fill,4000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player2Fill,XP,4000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE2","GLOBAL",1)
+  XPGT(Player1,4999999)
+  XPLT(Player1,6000000)
+  XPLT(Player2Fill,5000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player2Fill,XP,5000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE2","GLOBAL",1)
+  XPGT(Player1,5999999)
+  XPLT(Player1,7000000)
+  XPLT(Player2Fill,6000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player2Fill,XP,6000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE2","GLOBAL",1)
+  XPGT(Player1,6999999)
+  XPLT(Player1,8000000)
+  XPLT(Player2Fill,7000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player2Fill,XP,7000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE2","GLOBAL",1)
+  XPGT(Player1,7999999)
+  XPLT(Player2Fill,8000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player2Fill,XP,8000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE3","GLOBAL",1)
+  XPGT(Player1,1999)
+  XPLT(Player1,4000)
+  XPLT(Player3Fill,2000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player3Fill,XP,2000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE3","GLOBAL",1)
+  XPGT(Player1,3999)
+  XPLT(Player1,8000)
+  XPLT(Player3Fill,4000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player3Fill,XP,4000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE3","GLOBAL",1)
+  XPGT(Player1,7999)
+  XPLT(Player1,16000)
+  XPLT(Player3Fill,8000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player3Fill,XP,8000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE3","GLOBAL",1)
+  XPGT(Player1,15999)
+  XPLT(Player1,32000)
+  XPLT(Player3Fill,16000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player3Fill,XP,16000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE3","GLOBAL",1)
+  XPGT(Player1,31999)
+  XPLT(Player1,64000)
+  XPLT(Player3Fill,32000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player3Fill,XP,32000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE3","GLOBAL",1)
+  XPGT(Player1,63999)
+  XPLT(Player1,90000)
+  XPLT(Player3Fill,64000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player3Fill,XP,64000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE3","GLOBAL",1)
+  XPGT(Player1,89999)
+  XPLT(Player1,110000)
+  XPLT(Player3Fill,90000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player3Fill,XP,90000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE3","GLOBAL",1)
+  XPGT(Player1,109999)
+  XPLT(Player1,135000)
+  XPLT(Player3Fill,110000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player3Fill,XP,110000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE3","GLOBAL",1)
+  XPGT(Player1,134999)
+  XPLT(Player1,161000)
+  XPLT(Player3Fill,135000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player3Fill,XP,135000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE3","GLOBAL",1)
+  XPGT(Player1,160999)
+  XPLT(Player1,200000)
+  XPLT(Player3Fill,161000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player3Fill,XP,161000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE3","GLOBAL",1)
+  XPGT(Player1,199999)
+  XPLT(Player1,250000)
+  XPLT(Player3Fill,200000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player3Fill,XP,200000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE3","GLOBAL",1)
+  XPGT(Player1,249999)
+  XPLT(Player1,300000)
+  XPLT(Player3Fill,250000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player3Fill,XP,250000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE3","GLOBAL",1)
+  XPGT(Player1,299999)
+  XPLT(Player1,375000)
+  XPLT(Player3Fill,300000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player3Fill,XP,300000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE3","GLOBAL",1)
+  XPGT(Player1,374999)
+  XPLT(Player1,500000)
+  XPLT(Player3Fill,375000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player3Fill,XP,375000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE3","GLOBAL",1)
+  XPGT(Player1,499999)
+  XPLT(Player1,750000)
+  XPLT(Player3Fill,500000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player3Fill,XP,500000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE3","GLOBAL",1)
+  XPGT(Player1,749999)
+  XPLT(Player1,1000000)
+  XPLT(Player3Fill,750000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player3Fill,XP,750000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE3","GLOBAL",1)
+  XPGT(Player1,999999)
+  XPLT(Player1,1250000)
+  XPLT(Player3Fill,1000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player3Fill,XP,1000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE3","GLOBAL",1)
+  XPGT(Player1,1249999)
+  XPLT(Player1,1500000)
+  XPLT(Player3Fill,1250000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player3Fill,XP,1250000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE3","GLOBAL",1)
+  XPGT(Player1,1499999)
+  XPLT(Player1,2000000)
+  XPLT(Player3Fill,1500000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player3Fill,XP,1500000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE3","GLOBAL",1)
+  XPGT(Player1,1999999)
+  XPLT(Player1,2500000)
+  XPLT(Player3Fill,2000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player3Fill,XP,2000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE3","GLOBAL",1)
+  XPGT(Player1,2499999)
+  XPLT(Player1,3000000)
+  XPLT(Player3Fill,2500000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player3Fill,XP,2500000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE3","GLOBAL",1)
+  XPGT(Player1,2999999)
+  XPLT(Player1,4000000)
+  XPLT(Player3Fill,3000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player3Fill,XP,3000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE3","GLOBAL",1)
+  XPGT(Player1,3999999)
+  XPLT(Player1,5000000)
+  XPLT(Player3Fill,4000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player3Fill,XP,4000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE3","GLOBAL",1)
+  XPGT(Player1,4999999)
+  XPLT(Player1,6000000)
+  XPLT(Player3Fill,5000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player3Fill,XP,5000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE3","GLOBAL",1)
+  XPGT(Player1,5999999)
+  XPLT(Player1,7000000)
+  XPLT(Player3Fill,6000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player3Fill,XP,6000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE3","GLOBAL",1)
+  XPGT(Player1,6999999)
+  XPLT(Player1,8000000)
+  XPLT(Player3Fill,7000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player3Fill,XP,7000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE3","GLOBAL",1)
+  XPGT(Player1,7999999)
+  XPLT(Player3Fill,8000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player3Fill,XP,8000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE4","GLOBAL",1)
+  XPGT(Player1,1999)
+  XPLT(Player1,4000)
+  XPLT(Player4Fill,2000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player4Fill,XP,2000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE4","GLOBAL",1)
+  XPGT(Player1,3999)
+  XPLT(Player1,8000)
+  XPLT(Player4Fill,4000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player4Fill,XP,4000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE4","GLOBAL",1)
+  XPGT(Player1,7999)
+  XPLT(Player1,16000)
+  XPLT(Player4Fill,8000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player4Fill,XP,8000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE4","GLOBAL",1)
+  XPGT(Player1,15999)
+  XPLT(Player1,32000)
+  XPLT(Player4Fill,16000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player4Fill,XP,16000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE4","GLOBAL",1)
+  XPGT(Player1,31999)
+  XPLT(Player1,64000)
+  XPLT(Player4Fill,32000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player4Fill,XP,32000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE4","GLOBAL",1)
+  XPGT(Player1,63999)
+  XPLT(Player1,90000)
+  XPLT(Player4Fill,64000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player4Fill,XP,64000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE4","GLOBAL",1)
+  XPGT(Player1,89999)
+  XPLT(Player1,110000)
+  XPLT(Player4Fill,90000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player4Fill,XP,90000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE4","GLOBAL",1)
+  XPGT(Player1,109999)
+  XPLT(Player1,135000)
+  XPLT(Player4Fill,110000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player4Fill,XP,110000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE4","GLOBAL",1)
+  XPGT(Player1,134999)
+  XPLT(Player1,161000)
+  XPLT(Player4Fill,135000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player4Fill,XP,135000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE4","GLOBAL",1)
+  XPGT(Player1,160999)
+  XPLT(Player1,200000)
+  XPLT(Player4Fill,161000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player4Fill,XP,161000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE4","GLOBAL",1)
+  XPGT(Player1,199999)
+  XPLT(Player1,250000)
+  XPLT(Player4Fill,200000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player4Fill,XP,200000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE4","GLOBAL",1)
+  XPGT(Player1,249999)
+  XPLT(Player1,300000)
+  XPLT(Player4Fill,250000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player4Fill,XP,250000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE4","GLOBAL",1)
+  XPGT(Player1,299999)
+  XPLT(Player1,375000)
+  XPLT(Player4Fill,300000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player4Fill,XP,300000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE4","GLOBAL",1)
+  XPGT(Player1,374999)
+  XPLT(Player1,500000)
+  XPLT(Player4Fill,375000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player4Fill,XP,375000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE4","GLOBAL",1)
+  XPGT(Player1,499999)
+  XPLT(Player1,750000)
+  XPLT(Player4Fill,500000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player4Fill,XP,500000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE4","GLOBAL",1)
+  XPGT(Player1,749999)
+  XPLT(Player1,1000000)
+  XPLT(Player4Fill,750000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player4Fill,XP,750000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE4","GLOBAL",1)
+  XPGT(Player1,999999)
+  XPLT(Player1,1250000)
+  XPLT(Player4Fill,1000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player4Fill,XP,1000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE4","GLOBAL",1)
+  XPGT(Player1,1249999)
+  XPLT(Player1,1500000)
+  XPLT(Player4Fill,1250000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player4Fill,XP,1250000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE4","GLOBAL",1)
+  XPGT(Player1,1499999)
+  XPLT(Player1,2000000)
+  XPLT(Player4Fill,1500000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player4Fill,XP,1500000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE4","GLOBAL",1)
+  XPGT(Player1,1999999)
+  XPLT(Player1,2500000)
+  XPLT(Player4Fill,2000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player4Fill,XP,2000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE4","GLOBAL",1)
+  XPGT(Player1,2499999)
+  XPLT(Player1,3000000)
+  XPLT(Player4Fill,2500000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player4Fill,XP,2500000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE4","GLOBAL",1)
+  XPGT(Player1,2999999)
+  XPLT(Player1,4000000)
+  XPLT(Player4Fill,3000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player4Fill,XP,3000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE4","GLOBAL",1)
+  XPGT(Player1,3999999)
+  XPLT(Player1,5000000)
+  XPLT(Player4Fill,4000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player4Fill,XP,4000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE4","GLOBAL",1)
+  XPGT(Player1,4999999)
+  XPLT(Player1,6000000)
+  XPLT(Player4Fill,5000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player4Fill,XP,5000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE4","GLOBAL",1)
+  XPGT(Player1,5999999)
+  XPLT(Player1,7000000)
+  XPLT(Player4Fill,6000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player4Fill,XP,6000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE4","GLOBAL",1)
+  XPGT(Player1,6999999)
+  XPLT(Player1,8000000)
+  XPLT(Player4Fill,7000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player4Fill,XP,7000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE4","GLOBAL",1)
+  XPGT(Player1,7999999)
+  XPLT(Player4Fill,8000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player4Fill,XP,8000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE5","GLOBAL",1)
+  XPGT(Player1,1999)
+  XPLT(Player1,4000)
+  XPLT(Player5Fill,2000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player5Fill,XP,2000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE5","GLOBAL",1)
+  XPGT(Player1,3999)
+  XPLT(Player1,8000)
+  XPLT(Player5Fill,4000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player5Fill,XP,4000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE5","GLOBAL",1)
+  XPGT(Player1,7999)
+  XPLT(Player1,16000)
+  XPLT(Player5Fill,8000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player5Fill,XP,8000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE5","GLOBAL",1)
+  XPGT(Player1,15999)
+  XPLT(Player1,32000)
+  XPLT(Player5Fill,16000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player5Fill,XP,16000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE5","GLOBAL",1)
+  XPGT(Player1,31999)
+  XPLT(Player1,64000)
+  XPLT(Player5Fill,32000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player5Fill,XP,32000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE5","GLOBAL",1)
+  XPGT(Player1,63999)
+  XPLT(Player1,90000)
+  XPLT(Player5Fill,64000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player5Fill,XP,64000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE5","GLOBAL",1)
+  XPGT(Player1,89999)
+  XPLT(Player1,110000)
+  XPLT(Player5Fill,90000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player5Fill,XP,90000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE5","GLOBAL",1)
+  XPGT(Player1,109999)
+  XPLT(Player1,135000)
+  XPLT(Player5Fill,110000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player5Fill,XP,110000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE5","GLOBAL",1)
+  XPGT(Player1,134999)
+  XPLT(Player1,161000)
+  XPLT(Player5Fill,135000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player5Fill,XP,135000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE5","GLOBAL",1)
+  XPGT(Player1,160999)
+  XPLT(Player1,200000)
+  XPLT(Player5Fill,161000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player5Fill,XP,161000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE5","GLOBAL",1)
+  XPGT(Player1,199999)
+  XPLT(Player1,250000)
+  XPLT(Player5Fill,200000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player5Fill,XP,200000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE5","GLOBAL",1)
+  XPGT(Player1,249999)
+  XPLT(Player1,300000)
+  XPLT(Player5Fill,250000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player5Fill,XP,250000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE5","GLOBAL",1)
+  XPGT(Player1,299999)
+  XPLT(Player1,375000)
+  XPLT(Player5Fill,300000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player5Fill,XP,300000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE5","GLOBAL",1)
+  XPGT(Player1,374999)
+  XPLT(Player1,500000)
+  XPLT(Player5Fill,375000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player5Fill,XP,375000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE5","GLOBAL",1)
+  XPGT(Player1,499999)
+  XPLT(Player1,750000)
+  XPLT(Player5Fill,500000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player5Fill,XP,500000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE5","GLOBAL",1)
+  XPGT(Player1,749999)
+  XPLT(Player1,1000000)
+  XPLT(Player5Fill,750000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player5Fill,XP,750000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE5","GLOBAL",1)
+  XPGT(Player1,999999)
+  XPLT(Player1,1250000)
+  XPLT(Player5Fill,1000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player5Fill,XP,1000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE5","GLOBAL",1)
+  XPGT(Player1,1249999)
+  XPLT(Player1,1500000)
+  XPLT(Player5Fill,1250000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player5Fill,XP,1250000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE5","GLOBAL",1)
+  XPGT(Player1,1499999)
+  XPLT(Player1,2000000)
+  XPLT(Player5Fill,1500000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player5Fill,XP,1500000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE5","GLOBAL",1)
+  XPGT(Player1,1999999)
+  XPLT(Player1,2500000)
+  XPLT(Player5Fill,2000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player5Fill,XP,2000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE5","GLOBAL",1)
+  XPGT(Player1,2499999)
+  XPLT(Player1,3000000)
+  XPLT(Player5Fill,2500000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player5Fill,XP,2500000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE5","GLOBAL",1)
+  XPGT(Player1,2999999)
+  XPLT(Player1,4000000)
+  XPLT(Player5Fill,3000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player5Fill,XP,3000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE5","GLOBAL",1)
+  XPGT(Player1,3999999)
+  XPLT(Player1,5000000)
+  XPLT(Player5Fill,4000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player5Fill,XP,4000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE5","GLOBAL",1)
+  XPGT(Player1,4999999)
+  XPLT(Player1,6000000)
+  XPLT(Player5Fill,5000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player5Fill,XP,5000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE5","GLOBAL",1)
+  XPGT(Player1,5999999)
+  XPLT(Player1,7000000)
+  XPLT(Player5Fill,6000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player5Fill,XP,6000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE5","GLOBAL",1)
+  XPGT(Player1,6999999)
+  XPLT(Player1,8000000)
+  XPLT(Player5Fill,7000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player5Fill,XP,7000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE5","GLOBAL",1)
+  XPGT(Player1,7999999)
+  XPLT(Player5Fill,8000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player5Fill,XP,8000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE6","GLOBAL",1)
+  XPGT(Player1,1999)
+  XPLT(Player1,4000)
+  XPLT(Player6Fill,2000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player6Fill,XP,2000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE6","GLOBAL",1)
+  XPGT(Player1,3999)
+  XPLT(Player1,8000)
+  XPLT(Player6Fill,4000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player6Fill,XP,4000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE6","GLOBAL",1)
+  XPGT(Player1,7999)
+  XPLT(Player1,16000)
+  XPLT(Player6Fill,8000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player6Fill,XP,8000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE6","GLOBAL",1)
+  XPGT(Player1,15999)
+  XPLT(Player1,32000)
+  XPLT(Player6Fill,16000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player6Fill,XP,16000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE6","GLOBAL",1)
+  XPGT(Player1,31999)
+  XPLT(Player1,64000)
+  XPLT(Player6Fill,32000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player6Fill,XP,32000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE6","GLOBAL",1)
+  XPGT(Player1,63999)
+  XPLT(Player1,90000)
+  XPLT(Player6Fill,64000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player6Fill,XP,64000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE6","GLOBAL",1)
+  XPGT(Player1,89999)
+  XPLT(Player1,110000)
+  XPLT(Player6Fill,90000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player6Fill,XP,90000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE6","GLOBAL",1)
+  XPGT(Player1,109999)
+  XPLT(Player1,135000)
+  XPLT(Player6Fill,110000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player6Fill,XP,110000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE6","GLOBAL",1)
+  XPGT(Player1,134999)
+  XPLT(Player1,161000)
+  XPLT(Player6Fill,135000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player6Fill,XP,135000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE6","GLOBAL",1)
+  XPGT(Player1,160999)
+  XPLT(Player1,200000)
+  XPLT(Player6Fill,161000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player6Fill,XP,161000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE6","GLOBAL",1)
+  XPGT(Player1,199999)
+  XPLT(Player1,250000)
+  XPLT(Player6Fill,200000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player6Fill,XP,200000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE6","GLOBAL",1)
+  XPGT(Player1,249999)
+  XPLT(Player1,300000)
+  XPLT(Player6Fill,250000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player6Fill,XP,250000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE6","GLOBAL",1)
+  XPGT(Player1,299999)
+  XPLT(Player1,375000)
+  XPLT(Player6Fill,300000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player6Fill,XP,300000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE6","GLOBAL",1)
+  XPGT(Player1,374999)
+  XPLT(Player1,500000)
+  XPLT(Player6Fill,375000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player6Fill,XP,375000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE6","GLOBAL",1)
+  XPGT(Player1,499999)
+  XPLT(Player1,750000)
+  XPLT(Player6Fill,500000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player6Fill,XP,500000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE6","GLOBAL",1)
+  XPGT(Player1,749999)
+  XPLT(Player1,1000000)
+  XPLT(Player6Fill,750000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player6Fill,XP,750000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE6","GLOBAL",1)
+  XPGT(Player1,999999)
+  XPLT(Player1,1250000)
+  XPLT(Player6Fill,1000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player6Fill,XP,1000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE6","GLOBAL",1)
+  XPGT(Player1,1249999)
+  XPLT(Player1,1500000)
+  XPLT(Player6Fill,1250000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player6Fill,XP,1250000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE6","GLOBAL",1)
+  XPGT(Player1,1499999)
+  XPLT(Player1,2000000)
+  XPLT(Player6Fill,1500000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player6Fill,XP,1500000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE6","GLOBAL",1)
+  XPGT(Player1,1999999)
+  XPLT(Player1,2500000)
+  XPLT(Player6Fill,2000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player6Fill,XP,2000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE6","GLOBAL",1)
+  XPGT(Player1,2499999)
+  XPLT(Player1,3000000)
+  XPLT(Player6Fill,2500000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player6Fill,XP,2500000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE6","GLOBAL",1)
+  XPGT(Player1,2999999)
+  XPLT(Player1,4000000)
+  XPLT(Player6Fill,3000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player6Fill,XP,3000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE6","GLOBAL",1)
+  XPGT(Player1,3999999)
+  XPLT(Player1,5000000)
+  XPLT(Player6Fill,4000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player6Fill,XP,4000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE6","GLOBAL",1)
+  XPGT(Player1,4999999)
+  XPLT(Player1,6000000)
+  XPLT(Player6Fill,5000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player6Fill,XP,5000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE6","GLOBAL",1)
+  XPGT(Player1,5999999)
+  XPLT(Player1,7000000)
+  XPLT(Player6Fill,6000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player6Fill,XP,6000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE6","GLOBAL",1)
+  XPGT(Player1,6999999)
+  XPLT(Player1,8000000)
+  XPLT(Player6Fill,7000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player6Fill,XP,7000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+  Global("SK#XPELIGIBLE6","GLOBAL",1)
+  XPGT(Player1,7999999)
+  XPLT(Player6Fill,8000000)
+THEN
+  RESPONSE #100
+    ChangeStat(Player6Fill,XP,8000000,SET)
+    Continue()
+END
+
+IF
+  Global("SK#XPPHASE","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("SK#XPPHASE","GLOBAL",0)
+    Continue()
+END

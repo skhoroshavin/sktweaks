@@ -1,0 +1,14 @@
+// Replace legacy per-NPC join XP with the generic party XP grid.
+// Keep every other join action, including equipment and quest side effects.
+COPY_EXISTING_REGEXP GLOB ~.*\.bcs$~ ~override~
+  PATCH_IF FILE_CONTAINS_EVALUATED (~%SOURCE_RES%.bcs~ ~BD_JOINXP~) BEGIN
+    DECOMPILE_AND_PATCH BEGIN
+      REPLACE_TEXTUALLY ~ChangeStat(Myself,XP,[0-9]+,SET)~ ~~
+      REPLACE_TEXTUALLY ~ChangeStat(Myself,XP,-[0-9]+,ADD)~ ~~
+    END
+  END
+BUT_ONLY
+
+EXTEND_TOP ~baldur.bcs~ ~sktweaks/baf/party_xp.baf~
+EXTEND_TOP ~baldur25.bcs~ ~sktweaks/baf/party_xp.baf~
+EXTEND_TOP ~bdbaldur.bcs~ ~sktweaks/baf/party_xp.baf~
