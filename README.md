@@ -12,7 +12,7 @@ Install after Tactics Remix (if you have it), but before Skills and Abilities.
 - **Nerf Silke**: Keeps the Silke fight winnable for a beginning party with Tactics Remix installed.
 - **Wand of Fire with Forgotten Armament: always fall back to Fireball after rest**: Selects Fireball after every rest when Forgotten Armament's Rechargeable Wands component resets the Wand of Fire to Scorcher mode.
 - **Niklos approaches the party on sight**: Makes Niklos walk up to the party and start dialogue when he first sees them.
-- **Align party members' XP with Player1**: Raises companions to a 27-step XP grid without lowering XP, checking every five seconds. Dual-class characters are excluded except Anomen and Nalia; dual-class Imoen becomes eligible once Player1 has more than 750,000 XP.
+- **Align party members' XP with main character**: Makes it possible to change party composition without major XP loss.
 
 ## Crossmod components
 

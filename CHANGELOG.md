@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.2
 
 - **Align party members' XP with main character**: Makes it possible to change party composition without major XP loss.
 
