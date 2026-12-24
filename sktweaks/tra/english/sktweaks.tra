@@ -43,3 +43,7 @@ Requires:
 
 Weight: 1~
 @28 = ~Align party members' XP with main character~
+@29 = ~FA crossmod tweaks~
+@30 = ~Kitten Slippers: fix Free Action speed clamp~
+@31 = ~Requires Forgotten Armament component 20 (Add new items to the game)~
+@32 = ~Requires Kitten Slippers (MOBT07)~

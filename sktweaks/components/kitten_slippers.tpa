@@ -1,0 +1,6 @@
+// Forgotten Armament creates MOBT07 after EEFixpack has run, so its legacy
+// Free Action 126/100/2 movement clamp is not converted. Replace it with
+// EEFixpack's opcode 337 removal of opcode 126 effects.
+COPY_EXISTING ~MOBT07.ITM~ ~override~
+  LPF ALTER_EFFECT INT_VAR match_opcode = 126 match_parameter1 = 100 match_parameter2 = 2 opcode = 337 parameter1 = -1 parameter2 = 126 END
+BUT_ONLY
