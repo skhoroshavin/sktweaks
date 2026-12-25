@@ -1,6 +1,30 @@
-// Forgotten Armament creates MOBT07 after EEFixpack has run, so its legacy
-// Free Action 126/100/2 movement clamp is not converted. Replace it with
-// EEFixpack's opcode 337 removal of opcode 126 effects.
+// Forgotten Armament creates MOBT07 after EEFixpack and cdtweaks have run, so
+// its legacy Free Action effects escape both. Apply the same transformations:
+// EEFixpack's 126/100/2 -> opcode 337 removals (haste omitted; cdtweaks removes
+// it), EEFixpack's cure hold/stun conversion, and cdtweaks PnP Free Action cleanup.
 COPY_EXISTING ~MOBT07.ITM~ ~override~
-  LPF ALTER_EFFECT INT_VAR match_opcode = 126 match_parameter1 = 100 match_parameter2 = 2 opcode = 337 parameter1 = -1 parameter2 = 126 END
+  READ_LONG  0x6a fx_off
+  READ_SHORT 0x70 fx_count
+  FOR (idx = 0; idx < fx_count; ++idx) BEGIN
+    READ_SHORT (fx_off + 0x30 * idx + 0x00) opcode
+    READ_LONG  (fx_off + 0x30 * idx + 0x04) parameter1
+    READ_LONG  (fx_off + 0x30 * idx + 0x08) parameter2
+    PATCH_IF (opcode = 126 AND parameter1 = 100 AND parameter2 = 2) BEGIN
+      WRITE_SHORT (fx_off + 0x30 * idx + 0x00) 337
+      WRITE_LONG  (fx_off + 0x30 * idx + 0x04) "-1"
+      WRITE_LONG  (fx_off + 0x30 * idx + 0x08) 126
+    END
+  END
+  LPF CLONE_EFFECT INT_VAR match_opcode = 337 match_parameter2 = 126 parameter2 = 154 END
+  LPF CLONE_EFFECT INT_VAR match_opcode = 337 match_parameter2 = 126 parameter2 = 157 END
+  LPF CLONE_EFFECT INT_VAR match_opcode = 337 match_parameter2 = 126 parameter2 = 40 END
+  LPF CLONE_EFFECT INT_VAR match_opcode = 337 match_parameter2 = 126 parameter2 = 158 END
+  LPF ALTER_EFFECT INT_VAR match_opcode = 162 opcode = 146 parameter1 = 0 parameter2 = 2 STR_VAR resource = ~#curehol~ END
+  LPF ALTER_EFFECT INT_VAR match_opcode = 46 opcode = 146 parameter1 = 0 parameter2 = 2 STR_VAR resource = ~#curestn~ END
+  LPF DELETE_EFFECT INT_VAR match_opcode = 206 END
+  LPF DELETE_EFFECT INT_VAR match_opcode = 240 match_parameter2 = 55 END
+  LPF DELETE_EFFECT INT_VAR match_opcode = 240 match_parameter2 = 13 END
+  LPF CLONE_EFFECT INT_VAR match_opcode = 328 match_parameter2 = 131 parameter2 = 139 END
+  LPF CLONE_EFFECT INT_VAR match_opcode = 328 match_parameter2 = 131 parameter2 = 133 END
+  LPF CLONE_EFFECT INT_VAR match_opcode = 328 match_parameter2 = 131 parameter2 = 132 END
 BUT_ONLY
