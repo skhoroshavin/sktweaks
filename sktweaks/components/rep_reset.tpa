@@ -1,0 +1,2 @@
+// Reset the reputation carried over from BG1/SoD when first entering AR0602.
+EXTEND_TOP ~ar0602.bcs~ ~sktweaks/baf/rep_reset.baf~

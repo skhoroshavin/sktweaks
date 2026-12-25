@@ -1,0 +1,48 @@
+// Vanilla BG2 new-game starting reputation by CHARNAME alignment.
+IF
+  Global("SK#REPRESET","MYAREA",0)
+  Alignment(Player1,LAWFUL_GOOD)
+THEN
+  RESPONSE #100
+    ReputationSet(12)
+    SetGlobal("SK#REPRESET","MYAREA",1)
+END
+
+IF
+  Global("SK#REPRESET","MYAREA",0)
+  OR(2)
+    Alignment(Player1,NEUTRAL_GOOD)
+    Alignment(Player1,CHAOTIC_GOOD)
+THEN
+  RESPONSE #100
+    ReputationSet(11)
+    SetGlobal("SK#REPRESET","MYAREA",1)
+END
+
+IF
+  Global("SK#REPRESET","MYAREA",0)
+  OR(2)
+    Alignment(Player1,LAWFUL_EVIL)
+    Alignment(Player1,NEUTRAL_EVIL)
+THEN
+  RESPONSE #100
+    ReputationSet(9)
+    SetGlobal("SK#REPRESET","MYAREA",1)
+END
+
+IF
+  Global("SK#REPRESET","MYAREA",0)
+  Alignment(Player1,CHAOTIC_EVIL)
+THEN
+  RESPONSE #100
+    ReputationSet(8)
+    SetGlobal("SK#REPRESET","MYAREA",1)
+END
+
+IF // neutral alignments
+  Global("SK#REPRESET","MYAREA",0)
+THEN
+  RESPONSE #100
+    ReputationSet(10)
+    SetGlobal("SK#REPRESET","MYAREA",1)
+END
