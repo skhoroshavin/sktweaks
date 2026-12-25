@@ -1,4 +1,18 @@
 // Vanilla BG2 new-game starting reputation by CHARNAME alignment.
+// EET carries Viconia/Baeloth join flags over from SoD; BALDUR.BCS grants +2
+// rep for each absent-but-flagged NPC, which would undo the reset.
+IF
+  Global("SK#REPRESET","MYAREA",0)
+  Global("SK#REPSTAGE","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("SK#REPSTAGE","GLOBAL",1)
+    SetGlobal("ViconiaJoinedParty","GLOBAL",0)
+    SetGlobal("BaelothJoinedParty","GLOBAL",0)
+    SetGlobal("SK#INTREP","GLOBAL",0)
+    Continue()
+END
+
 IF
   Global("SK#REPRESET","MYAREA",0)
   Alignment(Player1,LAWFUL_GOOD)
