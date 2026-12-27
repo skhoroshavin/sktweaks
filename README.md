@@ -14,6 +14,7 @@ Install after Tactics Remix (if you have it), but before Skills and Abilities.
 - **Wand of Fire with Forgotten Armament: always fall back to Fireball after rest**: Selects Fireball after every rest when Forgotten Armament's Rechargeable Wands component resets the Wand of Fire to Scorcher mode.
 - **Niklos approaches the party on sight**: Makes Niklos walk up to the party and start dialogue when he first sees them.
 - **Align party members' XP with main character**: Makes it possible to change party composition without major XP loss.
+- **SCS bonus merchants: Joluv before Deidre**: Removes the random choice so Joluv always arrives first and Deidre second.
 
 ## Crossmod components
 

@@ -1,0 +1,13 @@
+ACTION_FOR_EACH script IN AR0406 AR0702 BEGIN
+  COPY_EXISTING ~%script%.BCS~ ~override~
+    DECOMPILE_AND_PATCH BEGIN
+      COUNT_REGEXP_INSTANCES ~SetGlobal("DMWWBonusMerchantSpawn","GLOBAL",2)~ num_matches
+      PATCH_IF (num_matches = 1) BEGIN
+        REPLACE_TEXTUALLY ~SetGlobal("DMWWBonusMerchantSpawn","GLOBAL",2)~ ~SetGlobal("DMWWBonusMerchantSpawn","GLOBAL",1)~
+        PATCH_PRINT ~sktweaks: %script%.BCS bonus merchant order fixed to Joluv, then Deidre~
+      END ELSE BEGIN
+        PATCH_WARN ~sktweaks: expected 1 Deidre-first response in %script%.BCS, found %num_matches% - file left unchanged (has SCS changed?)~
+      END
+    END
+  BUT_ONLY
+END
