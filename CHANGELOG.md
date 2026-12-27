@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Kitten Slippers: fix Free Action speed clamp**: Normalizes Free Action on Forgotten Armament's Kitten Slippers to match EE Fixpack and Tweaks Anthology.
+- **Slow down reputation gains**: Reduces ordinary reputation gains to one third without randomness.
+- **Reset reputation when starting BG2 in EET**: Resets carried-over reputation to the vanilla BG2 new-game value for CHARNAME's alignment.
+- **SCS bonus merchants: Joluv before Deidre**: Makes Joluv always arrive first and Deidre second.
+
 ## 2.2
 
 - **Align party members' XP with main character**: Makes it possible to change party composition without major XP loss.

@@ -14,13 +14,14 @@ Install after Tactics Remix (if you have it), but before Skills and Abilities.
 - **Wand of Fire with Forgotten Armament: always fall back to Fireball after rest**: Selects Fireball after every rest when Forgotten Armament's Rechargeable Wands component resets the Wand of Fire to Scorcher mode.
 - **Niklos approaches the party on sight**: Makes Niklos walk up to the party and start dialogue when he first sees them.
 - **Align party members' XP with main character**: Makes it possible to change party composition without major XP loss.
-- **SCS bonus merchants: Joluv before Deidre**: Removes the random choice so Joluv always arrives first and Deidre second.
 
 ## Crossmod components
 
 - **The Calling: The Gnoll Fortress with Tactics Remix**: Brings new gnoll stronghold quest closer to the difficulty of Tactics Remix's Improved Stronghold component.
 - **Ascalon's Questpack: A Feast for the Gnolls with Tactics Remix**: Moves quest item to an existing boss instead of creating yet another one.
 - **Balduran's Seatower with Tactics Remix**: Increases the difficulty of Balduran's Seatower encounters and makes malenti behavior very distinct.
+- **Kitten Slippers: fix Free Action speed clamp**: Normalizes Free Action on Forgotten Armament's Kitten Slippers to match EE Fixpack and Tweaks Anthology.
+- **SCS bonus merchants: Joluv before Deidre**: Removes the random choice so Joluv always arrives first and Deidre second.
 
 ## License
 
