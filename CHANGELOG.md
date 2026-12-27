@@ -1,5 +1,7 @@
 # Changelog
 
+## Unreleased
+
 ## 3.0
 
 - **Kitten Slippers: fix Free Action speed clamp**: Normalizes Free Action on Forgotten Armament's Kitten Slippers to match EE Fixpack and Tweaks Anthology.
