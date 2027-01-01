@@ -1884,7 +1884,7 @@ IF
   Global("SK#XPELIGIBLE2","GLOBAL",2)
   XPGT(Player1,2559999)
   XPLT(Player1,2635000)
-  XPLT(Player2Fill,60000)
+  XPLT(Player2Fill,2560000)
 THEN
   RESPONSE #100
     ChangeStat(Player2Fill,XP,60000,SET)
@@ -1896,7 +1896,7 @@ IF
   Global("SK#XPELIGIBLE2","GLOBAL",2)
   XPGT(Player1,2634999)
   XPLT(Player1,2750000)
-  XPLT(Player2Fill,135000)
+  XPLT(Player2Fill,2635000)
 THEN
   RESPONSE #100
     ChangeStat(Player2Fill,XP,135000,SET)
@@ -1908,7 +1908,7 @@ IF
   Global("SK#XPELIGIBLE2","GLOBAL",2)
   XPGT(Player1,2749999)
   XPLT(Player1,3000000)
-  XPLT(Player2Fill,250000)
+  XPLT(Player2Fill,2750000)
 THEN
   RESPONSE #100
     ChangeStat(Player2Fill,XP,250000,SET)
@@ -1920,7 +1920,7 @@ IF
   Global("SK#XPELIGIBLE2","GLOBAL",2)
   XPGT(Player1,2999999)
   XPLT(Player1,4000000)
-  XPLT(Player2Fill,500000)
+  XPLT(Player2Fill,3000000)
 THEN
   RESPONSE #100
     ChangeStat(Player2Fill,XP,500000,SET)
@@ -1932,7 +1932,7 @@ IF
   Global("SK#XPELIGIBLE2","GLOBAL",2)
   XPGT(Player1,3999999)
   XPLT(Player1,5000000)
-  XPLT(Player2Fill,1500000)
+  XPLT(Player2Fill,4000000)
 THEN
   RESPONSE #100
     ChangeStat(Player2Fill,XP,1500000,SET)
@@ -1944,7 +1944,7 @@ IF
   Global("SK#XPELIGIBLE2","GLOBAL",2)
   XPGT(Player1,4999999)
   XPLT(Player1,6000000)
-  XPLT(Player2Fill,2500000)
+  XPLT(Player2Fill,5000000)
 THEN
   RESPONSE #100
     ChangeStat(Player2Fill,XP,2500000,SET)
@@ -1956,7 +1956,7 @@ IF
   Global("SK#XPELIGIBLE2","GLOBAL",2)
   XPGT(Player1,5999999)
   XPLT(Player1,7000000)
-  XPLT(Player2Fill,3500000)
+  XPLT(Player2Fill,6000000)
 THEN
   RESPONSE #100
     ChangeStat(Player2Fill,XP,3500000,SET)
@@ -1968,7 +1968,7 @@ IF
   Global("SK#XPELIGIBLE2","GLOBAL",2)
   XPGT(Player1,6999999)
   XPLT(Player1,8000000)
-  XPLT(Player2Fill,4500000)
+  XPLT(Player2Fill,7000000)
 THEN
   RESPONSE #100
     ChangeStat(Player2Fill,XP,4500000,SET)
@@ -1979,7 +1979,7 @@ IF
   Global("SK#XPPHASE","GLOBAL",2)
   Global("SK#XPELIGIBLE2","GLOBAL",2)
   XPGT(Player1,7999999)
-  XPLT(Player2Fill,5500000)
+  XPLT(Player2Fill,8000000)
 THEN
   RESPONSE #100
     ChangeStat(Player2Fill,XP,5500000,SET)
@@ -1991,7 +1991,7 @@ IF
   Global("SK#XPELIGIBLE3","GLOBAL",2)
   XPGT(Player1,2559999)
   XPLT(Player1,2635000)
-  XPLT(Player3Fill,60000)
+  XPLT(Player3Fill,2560000)
 THEN
   RESPONSE #100
     ChangeStat(Player3Fill,XP,60000,SET)
@@ -2003,7 +2003,7 @@ IF
   Global("SK#XPELIGIBLE3","GLOBAL",2)
   XPGT(Player1,2634999)
   XPLT(Player1,2750000)
-  XPLT(Player3Fill,135000)
+  XPLT(Player3Fill,2635000)
 THEN
   RESPONSE #100
     ChangeStat(Player3Fill,XP,135000,SET)
@@ -2015,7 +2015,7 @@ IF
   Global("SK#XPELIGIBLE3","GLOBAL",2)
   XPGT(Player1,2749999)
   XPLT(Player1,3000000)
-  XPLT(Player3Fill,250000)
+  XPLT(Player3Fill,2750000)
 THEN
   RESPONSE #100
     ChangeStat(Player3Fill,XP,250000,SET)
@@ -2027,7 +2027,7 @@ IF
   Global("SK#XPELIGIBLE3","GLOBAL",2)
   XPGT(Player1,2999999)
   XPLT(Player1,4000000)
-  XPLT(Player3Fill,500000)
+  XPLT(Player3Fill,3000000)
 THEN
   RESPONSE #100
     ChangeStat(Player3Fill,XP,500000,SET)
@@ -2039,7 +2039,7 @@ IF
   Global("SK#XPELIGIBLE3","GLOBAL",2)
   XPGT(Player1,3999999)
   XPLT(Player1,5000000)
-  XPLT(Player3Fill,1500000)
+  XPLT(Player3Fill,4000000)
 THEN
   RESPONSE #100
     ChangeStat(Player3Fill,XP,1500000,SET)
@@ -2051,7 +2051,7 @@ IF
   Global("SK#XPELIGIBLE3","GLOBAL",2)
   XPGT(Player1,4999999)
   XPLT(Player1,6000000)
-  XPLT(Player3Fill,2500000)
+  XPLT(Player3Fill,5000000)
 THEN
   RESPONSE #100
     ChangeStat(Player3Fill,XP,2500000,SET)
@@ -2063,7 +2063,7 @@ IF
   Global("SK#XPELIGIBLE3","GLOBAL",2)
   XPGT(Player1,5999999)
   XPLT(Player1,7000000)
-  XPLT(Player3Fill,3500000)
+  XPLT(Player3Fill,6000000)
 THEN
   RESPONSE #100
     ChangeStat(Player3Fill,XP,3500000,SET)
@@ -2075,7 +2075,7 @@ IF
   Global("SK#XPELIGIBLE3","GLOBAL",2)
   XPGT(Player1,6999999)
   XPLT(Player1,8000000)
-  XPLT(Player3Fill,4500000)
+  XPLT(Player3Fill,7000000)
 THEN
   RESPONSE #100
     ChangeStat(Player3Fill,XP,4500000,SET)
@@ -2086,7 +2086,7 @@ IF
   Global("SK#XPPHASE","GLOBAL",2)
   Global("SK#XPELIGIBLE3","GLOBAL",2)
   XPGT(Player1,7999999)
-  XPLT(Player3Fill,5500000)
+  XPLT(Player3Fill,8000000)
 THEN
   RESPONSE #100
     ChangeStat(Player3Fill,XP,5500000,SET)
@@ -2098,7 +2098,7 @@ IF
   Global("SK#XPELIGIBLE4","GLOBAL",2)
   XPGT(Player1,2559999)
   XPLT(Player1,2635000)
-  XPLT(Player4Fill,60000)
+  XPLT(Player4Fill,2560000)
 THEN
   RESPONSE #100
     ChangeStat(Player4Fill,XP,60000,SET)
@@ -2110,7 +2110,7 @@ IF
   Global("SK#XPELIGIBLE4","GLOBAL",2)
   XPGT(Player1,2634999)
   XPLT(Player1,2750000)
-  XPLT(Player4Fill,135000)
+  XPLT(Player4Fill,2635000)
 THEN
   RESPONSE #100
     ChangeStat(Player4Fill,XP,135000,SET)
@@ -2122,7 +2122,7 @@ IF
   Global("SK#XPELIGIBLE4","GLOBAL",2)
   XPGT(Player1,2749999)
   XPLT(Player1,3000000)
-  XPLT(Player4Fill,250000)
+  XPLT(Player4Fill,2750000)
 THEN
   RESPONSE #100
     ChangeStat(Player4Fill,XP,250000,SET)
@@ -2134,7 +2134,7 @@ IF
   Global("SK#XPELIGIBLE4","GLOBAL",2)
   XPGT(Player1,2999999)
   XPLT(Player1,4000000)
-  XPLT(Player4Fill,500000)
+  XPLT(Player4Fill,3000000)
 THEN
   RESPONSE #100
     ChangeStat(Player4Fill,XP,500000,SET)
@@ -2146,7 +2146,7 @@ IF
   Global("SK#XPELIGIBLE4","GLOBAL",2)
   XPGT(Player1,3999999)
   XPLT(Player1,5000000)
-  XPLT(Player4Fill,1500000)
+  XPLT(Player4Fill,4000000)
 THEN
   RESPONSE #100
     ChangeStat(Player4Fill,XP,1500000,SET)
@@ -2158,7 +2158,7 @@ IF
   Global("SK#XPELIGIBLE4","GLOBAL",2)
   XPGT(Player1,4999999)
   XPLT(Player1,6000000)
-  XPLT(Player4Fill,2500000)
+  XPLT(Player4Fill,5000000)
 THEN
   RESPONSE #100
     ChangeStat(Player4Fill,XP,2500000,SET)
@@ -2170,7 +2170,7 @@ IF
   Global("SK#XPELIGIBLE4","GLOBAL",2)
   XPGT(Player1,5999999)
   XPLT(Player1,7000000)
-  XPLT(Player4Fill,3500000)
+  XPLT(Player4Fill,6000000)
 THEN
   RESPONSE #100
     ChangeStat(Player4Fill,XP,3500000,SET)
@@ -2182,7 +2182,7 @@ IF
   Global("SK#XPELIGIBLE4","GLOBAL",2)
   XPGT(Player1,6999999)
   XPLT(Player1,8000000)
-  XPLT(Player4Fill,4500000)
+  XPLT(Player4Fill,7000000)
 THEN
   RESPONSE #100
     ChangeStat(Player4Fill,XP,4500000,SET)
@@ -2193,7 +2193,7 @@ IF
   Global("SK#XPPHASE","GLOBAL",2)
   Global("SK#XPELIGIBLE4","GLOBAL",2)
   XPGT(Player1,7999999)
-  XPLT(Player4Fill,5500000)
+  XPLT(Player4Fill,8000000)
 THEN
   RESPONSE #100
     ChangeStat(Player4Fill,XP,5500000,SET)
@@ -2205,7 +2205,7 @@ IF
   Global("SK#XPELIGIBLE5","GLOBAL",2)
   XPGT(Player1,2559999)
   XPLT(Player1,2635000)
-  XPLT(Player5Fill,60000)
+  XPLT(Player5Fill,2560000)
 THEN
   RESPONSE #100
     ChangeStat(Player5Fill,XP,60000,SET)
@@ -2217,7 +2217,7 @@ IF
   Global("SK#XPELIGIBLE5","GLOBAL",2)
   XPGT(Player1,2634999)
   XPLT(Player1,2750000)
-  XPLT(Player5Fill,135000)
+  XPLT(Player5Fill,2635000)
 THEN
   RESPONSE #100
     ChangeStat(Player5Fill,XP,135000,SET)
@@ -2229,7 +2229,7 @@ IF
   Global("SK#XPELIGIBLE5","GLOBAL",2)
   XPGT(Player1,2749999)
   XPLT(Player1,3000000)
-  XPLT(Player5Fill,250000)
+  XPLT(Player5Fill,2750000)
 THEN
   RESPONSE #100
     ChangeStat(Player5Fill,XP,250000,SET)
@@ -2241,7 +2241,7 @@ IF
   Global("SK#XPELIGIBLE5","GLOBAL",2)
   XPGT(Player1,2999999)
   XPLT(Player1,4000000)
-  XPLT(Player5Fill,500000)
+  XPLT(Player5Fill,3000000)
 THEN
   RESPONSE #100
     ChangeStat(Player5Fill,XP,500000,SET)
@@ -2253,7 +2253,7 @@ IF
   Global("SK#XPELIGIBLE5","GLOBAL",2)
   XPGT(Player1,3999999)
   XPLT(Player1,5000000)
-  XPLT(Player5Fill,1500000)
+  XPLT(Player5Fill,4000000)
 THEN
   RESPONSE #100
     ChangeStat(Player5Fill,XP,1500000,SET)
@@ -2265,7 +2265,7 @@ IF
   Global("SK#XPELIGIBLE5","GLOBAL",2)
   XPGT(Player1,4999999)
   XPLT(Player1,6000000)
-  XPLT(Player5Fill,2500000)
+  XPLT(Player5Fill,5000000)
 THEN
   RESPONSE #100
     ChangeStat(Player5Fill,XP,2500000,SET)
@@ -2277,7 +2277,7 @@ IF
   Global("SK#XPELIGIBLE5","GLOBAL",2)
   XPGT(Player1,5999999)
   XPLT(Player1,7000000)
-  XPLT(Player5Fill,3500000)
+  XPLT(Player5Fill,6000000)
 THEN
   RESPONSE #100
     ChangeStat(Player5Fill,XP,3500000,SET)
@@ -2289,7 +2289,7 @@ IF
   Global("SK#XPELIGIBLE5","GLOBAL",2)
   XPGT(Player1,6999999)
   XPLT(Player1,8000000)
-  XPLT(Player5Fill,4500000)
+  XPLT(Player5Fill,7000000)
 THEN
   RESPONSE #100
     ChangeStat(Player5Fill,XP,4500000,SET)
@@ -2300,7 +2300,7 @@ IF
   Global("SK#XPPHASE","GLOBAL",2)
   Global("SK#XPELIGIBLE5","GLOBAL",2)
   XPGT(Player1,7999999)
-  XPLT(Player5Fill,5500000)
+  XPLT(Player5Fill,8000000)
 THEN
   RESPONSE #100
     ChangeStat(Player5Fill,XP,5500000,SET)
@@ -2312,7 +2312,7 @@ IF
   Global("SK#XPELIGIBLE6","GLOBAL",2)
   XPGT(Player1,2559999)
   XPLT(Player1,2635000)
-  XPLT(Player6Fill,60000)
+  XPLT(Player6Fill,2560000)
 THEN
   RESPONSE #100
     ChangeStat(Player6Fill,XP,60000,SET)
@@ -2324,7 +2324,7 @@ IF
   Global("SK#XPELIGIBLE6","GLOBAL",2)
   XPGT(Player1,2634999)
   XPLT(Player1,2750000)
-  XPLT(Player6Fill,135000)
+  XPLT(Player6Fill,2635000)
 THEN
   RESPONSE #100
     ChangeStat(Player6Fill,XP,135000,SET)
@@ -2336,7 +2336,7 @@ IF
   Global("SK#XPELIGIBLE6","GLOBAL",2)
   XPGT(Player1,2749999)
   XPLT(Player1,3000000)
-  XPLT(Player6Fill,250000)
+  XPLT(Player6Fill,2750000)
 THEN
   RESPONSE #100
     ChangeStat(Player6Fill,XP,250000,SET)
@@ -2348,7 +2348,7 @@ IF
   Global("SK#XPELIGIBLE6","GLOBAL",2)
   XPGT(Player1,2999999)
   XPLT(Player1,4000000)
-  XPLT(Player6Fill,500000)
+  XPLT(Player6Fill,3000000)
 THEN
   RESPONSE #100
     ChangeStat(Player6Fill,XP,500000,SET)
@@ -2360,7 +2360,7 @@ IF
   Global("SK#XPELIGIBLE6","GLOBAL",2)
   XPGT(Player1,3999999)
   XPLT(Player1,5000000)
-  XPLT(Player6Fill,1500000)
+  XPLT(Player6Fill,4000000)
 THEN
   RESPONSE #100
     ChangeStat(Player6Fill,XP,1500000,SET)
@@ -2372,7 +2372,7 @@ IF
   Global("SK#XPELIGIBLE6","GLOBAL",2)
   XPGT(Player1,4999999)
   XPLT(Player1,6000000)
-  XPLT(Player6Fill,2500000)
+  XPLT(Player6Fill,5000000)
 THEN
   RESPONSE #100
     ChangeStat(Player6Fill,XP,2500000,SET)
@@ -2384,7 +2384,7 @@ IF
   Global("SK#XPELIGIBLE6","GLOBAL",2)
   XPGT(Player1,5999999)
   XPLT(Player1,7000000)
-  XPLT(Player6Fill,3500000)
+  XPLT(Player6Fill,6000000)
 THEN
   RESPONSE #100
     ChangeStat(Player6Fill,XP,3500000,SET)
@@ -2396,7 +2396,7 @@ IF
   Global("SK#XPELIGIBLE6","GLOBAL",2)
   XPGT(Player1,6999999)
   XPLT(Player1,8000000)
-  XPLT(Player6Fill,4500000)
+  XPLT(Player6Fill,7000000)
 THEN
   RESPONSE #100
     ChangeStat(Player6Fill,XP,4500000,SET)
@@ -2407,7 +2407,7 @@ IF
   Global("SK#XPPHASE","GLOBAL",2)
   Global("SK#XPELIGIBLE6","GLOBAL",2)
   XPGT(Player1,7999999)
-  XPLT(Player6Fill,5500000)
+  XPLT(Player6Fill,8000000)
 THEN
   RESPONSE #100
     ChangeStat(Player6Fill,XP,5500000,SET)
